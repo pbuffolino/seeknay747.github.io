@@ -1,0 +1,15 @@
+{%- comment -%}Home page: live follower counts, filled in by site.js from the links page's public file.
+Stays hidden without JavaScript or when the file cannot be read.{%- endcomment -%}
+{%- assign p = site.data.profile -%}
+<section class="wrap reach" aria-labelledby="h-reach" data-reach="{{ p.metrics_url | escape }}" hidden>
+  <div class="reach__total">
+    <h2 class="vh" id="h-reach">Audience</h2>
+    <p><b data-count="total">0</b> <span>followers across <span data-reach-n>my</span> networks</span></p>
+    <p class="reach__as">Live count<span data-reach-date></span>. <a href="{{ p.metrics_home | escape }}">All my links</a></p>
+  </div>
+  <ul class="reach__nets">
+    {%- for link in site.data.links %}{% if link.metric %}
+    <li><a href="{{ link.url | escape }}">{% include icon.html name=link.icon class="icon--list" %}<b data-count="{{ link.metric }}">0</b><span>{{ link.label }} {% if link.metric == "youtube" %}subscribers{% else %}followers{% endif %}</span></a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+</section>

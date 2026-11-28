@@ -121,6 +121,31 @@
       if (fromFooter) reopen.focus();
     });
   }
+  // Home page: live follower counts from the links page's public file. The strip
+  // stays hidden if the file cannot be read; a network without a count is dropped.
+  var reach = document.querySelector('[data-reach]');
+  if (reach) fetch(reach.dataset.reach, { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (data) {
+    var total = 0, n = 0, fmt = new Intl.NumberFormat('en-US'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var count = function (k) { var c = data[k] && data[k].count; return Number.isSafeInteger(c) && c >= 0 ? c : null; };
+    Object.keys(data).forEach(function (k) { var c = count(k); if (c !== null) { total += c; n++; } });
+    if (!n) return;
+    var jobs = [];
+    reach.querySelectorAll('[data-count]').forEach(function (el) {
+      var c = el.dataset.count === 'total' ? total : count(el.dataset.count);
+      if (c === null) el.closest('li').remove(); else jobs.push([el, c]);
+    });
+    reach.querySelector('[data-reach-n]').textContent = n;
+    var when = new Date(data.updatedAt);
+    if (!isNaN(when)) reach.querySelector('[data-reach-date]').textContent = ', updated ' + when.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+    reach.hidden = false;
+    // Count up once, unless the visitor asked for reduced motion.
+    var start = performance.now(), tick = function (now) {
+      var t = still ? 1 : Math.min(1, (now - start) / 1100), e = 1 - Math.pow(1 - t, 4);
+      jobs.forEach(function (j) { j[0].textContent = fmt.format(Math.round(j[1] * e)); });
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    tick(start);
+  }).catch(function () {});
 
   // Looping videos: visitors who ask for reduced motion get controls instead of autoplay.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
