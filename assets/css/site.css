@@ -391,6 +391,46 @@ a.row:focus-visible, .post:focus-visible, .link:focus-visible { outline-offset: 
 .lead .meta .go .icon { transition: transform 0.25s var(--ease); }
 .lead:hover .meta .go .icon { transform: translateX(0.2em); }
 
+/* Audience strip: live follower counts under the page head */
+.reach { display: grid; grid-template-columns: var(--split); border-top: 2px solid var(--navy); }
+.reach__total { padding: var(--s-5) var(--inset) var(--s-6); }
+.reach__total b {
+  display: block;
+  font-size: clamp(3rem, 5.6vw, 4.75rem);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.reach__total p:first-of-type > span { display: block; margin-top: var(--s-2); font-size: var(--fs-lead); font-weight: 600; }
+.reach__as { margin-top: var(--s-1); color: var(--navy-2); }
+.reach__nets { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); list-style: none; margin: 0; padding: 0; }
+.reach__nets a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  height: 100%;
+  padding: var(--s-5) var(--s-2) var(--s-6) var(--inset);
+  border-left: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+.reach__nets a:hover { background: var(--sky-soft); }
+.reach__nets a:focus-visible { outline-offset: -3px; }
+.reach__nets b { margin-top: var(--s-5); font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1; font-weight: 700; letter-spacing: -0.025em; }
+.reach__nets span { color: var(--navy-2); }
+@media (max-width: 60rem) {
+  .reach { grid-template-columns: 1fr; }
+  .reach__nets { border-top: 1px solid var(--line); grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+  .reach__nets li:first-child a { border-left: 0; }
+}
+@media (max-width: 40rem) {
+  .reach__nets { grid-template-columns: 1fr 1fr; }
+  .reach__nets li:nth-child(odd) a { border-left: 0; }
+  .reach__nets li:nth-child(n + 3) a { border-top: 1px solid var(--line); }
+  .reach__nets b { font-size: 1.75rem; }
+  .reach__total p:first-of-type > span { font-size: var(--fs-title); }
+}
+
 .passage { padding-inline: var(--inset); max-width: calc(var(--measure) + 2 * var(--inset)); }
 .passage p { font-size: var(--fs-lead); line-height: 1.45; }
 .passage p + p { margin-top: var(--s-4); }

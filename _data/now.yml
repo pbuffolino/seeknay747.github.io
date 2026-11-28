@@ -84,10 +84,10 @@
   band: sky
   side: personal
   items:
-    - name: Agentic development.
+    - name: Agentic development,
       about_name: Agentic development
       detail: Building with AI coding agents. I stay tool-agnostic and use whichever one fits the job.
-      text: Tool-agnostic. Whichever agent fits the job.
+      text: "tool-agnostic: whichever agent fits the job."
       icon: robot
     - name: Pour-over coffee
       about_name: Brewing coffee and espresso

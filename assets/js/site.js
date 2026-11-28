@@ -121,6 +121,44 @@
       if (fromFooter) reopen.focus();
     });
   }
+  // Home page: follower counts. The page carries the last-known numbers; they count up
+  // once, and the links page's live file replaces them when it answers in time.
+  var reach = document.querySelector('[data-reach]');
+  if (reach) {
+    var cells = [].slice.call(reach.querySelectorAll('[data-count]')), sum = reach.querySelector('[data-reach-total]');
+    var fmt = new Intl.NumberFormat('en-US'), started = performance.now(), settled;
+    var paint = function (share) {
+      var total = 0;
+      cells.forEach(function (el) { total += +el.dataset.value; el.textContent = fmt.format(Math.round(el.dataset.value * share)); });
+      sum.textContent = fmt.format(Math.round(total * share));
+    };
+    var tick = function (now) {
+      var t = Math.min(1, (now - started) / 1100);
+      paint(1 - Math.pow(1 - t, 4));
+      if (t < 1) requestAnimationFrame(tick); else settled = true;
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) settled = true; else requestAnimationFrame(tick);
+    if (window.AbortController) {
+      var cut = new AbortController(), giveUp = setTimeout(function () { cut.abort(); }, 3000);
+      fetch(reach.dataset.reach, { credentials: 'omit', signal: cut.signal }).then(function (r) {
+        if (!r.ok) throw new Error('unavailable');
+        return r.json();
+      }).then(function (data) {
+        clearTimeout(giveUp);
+        var stamp = reach.querySelector('[data-reach-date]'), when = new Date(typeof data.updatedAt === 'string' ? data.updatedAt : NaN);
+        if (isNaN(when)) return;
+        cells.forEach(function (el) {
+          var c = data[el.dataset.count] && data[el.dataset.count].count;
+          if (Number.isSafeInteger(c) && c >= 0) el.dataset.value = c;
+        });
+        if (when > new Date(stamp.dateTime)) {
+          stamp.dateTime = when.toISOString().slice(0, 10);
+          stamp.textContent = when.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+        }
+        if (settled) paint(1);
+      }).catch(function () {});
+    }
+  }
 
   // Looping videos: visitors who ask for reduced motion get controls instead of autoplay.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

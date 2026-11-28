@@ -1,7 +1,7 @@
 {%- comment -%}Cookie choice. Hidden until site.js finds no saved choice; analytics stays off until "Accept".{%- endcomment -%}
 {%- if site.analytics.google.tracking_id %}
 <div class="consent" role="region" aria-label="Cookie choice" data-consent hidden>
-  <p>This site uses Google Analytics cookies to see which pages get read. Nothing is loaded unless you accept.</p>
+  <p>This site uses Google Analytics cookies to see which pages get read. Analytics is not loaded unless you accept.</p>
   <div class="consent__actions">
     <button type="button" data-consent-set="denied">Decline</button>
     <button type="button" data-consent-set="granted">Accept</button>

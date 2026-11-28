@@ -37,11 +37,11 @@ With Ruby 3.3 on the host, `bundle install && bundle exec jekyll serve` also wor
 - `_posts/`: blog posts, filename `YYYY-MM-DD-title.md`.
 - `_pages/`: static pages (`about.md`, `404.md`, the posts list).
 - `_layouts/`: `default` (shell), `home`, `posts`, `post`, `about`, `page`.
-- `_includes/`: `head`, `top`, `foot`, `who` (two-sided name and picture), `block` (one home-page list), `lead`, `icon`, `sprite` (all icons), `for` (side attribute), `nav-links`, `video` and `youtube` (media in posts), topic helpers.
-- `_data/profile.yml`: name, role lines per side, pictures, the "Updated" date.
+- `_includes/`: `head`, `top`, `foot`, `who` (two-sided name and picture), `block` (one home-page list), `lead`, `icon`, `sprite` (all icons), `for` (side attribute), `nav-links`, `reach` (home-page follower counts), `consent` (cookie choice), `video` and `youtube` (media in posts), topic helpers.
+- `_data/profile.yml`: name, role lines per side, pictures, the "Updated" date. `metrics_url` is the file the home page fetches follower counts from; changing it is a Site change, not Content. The last-known counts live in `_data/links.yml` (`count`), dated by `metrics_counted`; refresh them now and then.
 - `_data/now.yml`: the Working on and Enjoying lists (home and About pages).
 - `_data/topics.yml`: topic lanes. `_data/links.yml`: footer links. `_data/navigation.yml`: main nav.
-- `assets/css/site.css`: the one stylesheet (tokens first, sides in section 13). `assets/js/site.js`: side switch, contents list.
+- `assets/css/site.css`: the one stylesheet (tokens first, sides in section 13). `assets/js/site.js`: side switch, search, follower counts, cookie choice, contents list.
 - `assets/fonts/`, `assets/icons/` (licences), `assets/images/`.
 - `search.json`: the search index for the posts page.
 - `robots.txt`, `llms.txt` (a plain-text guide to the site for AI tools), `CNAME`.

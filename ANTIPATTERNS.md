@@ -14,7 +14,7 @@ Jekyll (own layouts) + GitHub Pages site is built.
 
 - ❌ **Don't edit `_site/`** — it's generated output (gitignored). Edit sources, then rebuild.
 - ❌ **Don't add a plugin and expect it to run on GitHub Pages** unless it's on the [Pages whitelist](https://pages.github.com/versions/). Non-whitelisted gems are silently ignored on the live build.
-- ❌ **Don't add a remote theme, a CSS framework or a script from a CDN.** The site is one stylesheet and one script, both local; every outside request is a privacy and reliability cost.
+- ❌ **Don't add a remote theme, a CSS framework or a script from a CDN.** The site is one stylesheet and one script, both local; every outside request is a privacy and reliability cost. The one exception is the home page reading follower counts from `links.seeknay.com` (the owner's own site), without cookies. The page already carries last-known counts, so it works when that request fails.
 - ❌ **Don't hard-code a colour for one side of the site.** Each side sets its surface tokens once in section 13 of `assets/css/site.css`; use or add a token.
 - ⚠️ **Restart the preview after editing `_config.yml`** — it is not hot-reloaded.
 
