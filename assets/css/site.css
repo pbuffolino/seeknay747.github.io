@@ -408,6 +408,7 @@ a.row:focus-visible, .post:focus-visible, .link:focus-visible { outline-offset: 
 .reach__nets a {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   gap: var(--s-1);
   height: 100%;
   padding: var(--s-5) var(--inset) var(--s-6);
@@ -417,7 +418,7 @@ a.row:focus-visible, .post:focus-visible, .link:focus-visible { outline-offset: 
 }
 .reach__nets a:hover { background: var(--sky-soft); }
 .reach__nets a:focus-visible { outline-offset: -3px; }
-.reach__nets b { margin-top: auto; font-size: 2.25rem; line-height: 1; font-weight: 700; letter-spacing: -0.025em; }
+.reach__nets b { margin-top: var(--s-5); font-size: 2.25rem; line-height: 1; font-weight: 700; letter-spacing: -0.025em; }
 .reach__nets span { color: var(--navy-2); }
 @media (max-width: 60rem) {
   .reach { grid-template-columns: 1fr; }

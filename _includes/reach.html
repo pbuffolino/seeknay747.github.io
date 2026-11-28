@@ -9,7 +9,7 @@ Stays hidden without JavaScript or when the file cannot be read.{%- endcomment -
   </div>
   <ul class="reach__nets">
     {%- for link in site.data.links %}{% if link.metric %}
-    <li><a href="{{ link.url | escape }}">{% include icon.html name=link.icon class="icon--list" %}<b data-count="{{ link.metric }}">0</b><span>{{ link.label }} {% if link.metric == "youtube" %}subscribers{% else %}followers{% endif %}</span></a></li>
+    <li><a href="{{ link.url | escape }}">{% include icon.html name=link.icon class="icon--list" %}<b data-count="{{ link.metric }}">0</b><span>{{ link.label }}</span></a></li>
     {%- endif %}{% endfor %}
   </ul>
 </section>
