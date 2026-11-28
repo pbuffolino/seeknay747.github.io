@@ -11,37 +11,32 @@ tags:
   - incident-response
   - training
 excerpt: "A tabletop game, styled after D&D, where executives respond to a live cyber breach and learn how incident response works under pressure."
-toc: true
-toc_sticky: true
-author_profile: true
-read_time: true
-share: true
-related: true
-class: ""
 last_modified_at: 2025-06-01T22:00:00-04:00
+side: work
+topics: [else]
 ---
 
-**Cyber Crisis: A CXO’s Quest** is a tabletop simulation game I created (inspired by Dungeons & Dragons) to help players understand what happens inside a company during a cybersecurity incident.  
+**Cyber Crisis: A CXO’s Quest** is a tabletop simulation game I created (inspired by Dungeons & Dragons) to help players understand what happens inside a company during a cybersecurity incident.
 
 Players take on executive roles—like CEO, CISO, or CFO—and respond to a simulated breach over a series of turns. The game is based on real-world incidents and focuses on how decisions are made, what’s at stake, and how different roles within a business react under pressure.
 
-> 🎯 **Goal:** You don't win. You learn what can go wrong when teams misalign or under-communicate.  
+> 🎯 **Goal:** You don't win. You learn what can go wrong when teams misalign or under-communicate.
 {: .notice--info}
 
 ---
 
-## 💡 Why I Built It
+## Why I Built It
 
 Most security tabletop exercises are overly technical or compliance-focused. They often miss the *human and organizational* elements—like miscommunication, competing priorities, or executive pressure.
 
 This game flips the script. It focuses on leadership dynamics during crisis:
 
-> ⚖️ A Legal Officer may prioritize liability. A CISO may prioritize stopping the breach. Both are "right"—but those differences affect outcomes.  
+> ⚖️ A Legal Officer may prioritize liability. A CISO may prioritize stopping the breach. Both are "right"—but those differences affect outcomes.
 {: .notice--info}
 
 ---
 
-## 🕹️ How It Works
+## How It Works
 
 - The game is turn-based. Each round introduces a new twist in the cyber incident.
 - Players make decisions with limited time and incomplete information.
@@ -49,37 +44,37 @@ This game flips the script. It focuses on leadership dynamics during crisis:
 - Real-world inspiration comes from events like the **SolarWinds hack** or the **MGM ransomware attack**.
 - After play, you get a written debrief summarizing outcomes and alternate paths.
 
-> 🧠 It’s designed to spark discussion—not just test knowledge.  
+> 🧠 It’s designed to spark discussion—not just test knowledge.
 {: .notice--info}
 
 ---
 
-## 👥 Ways to Use It
+## Ways to Use It
 
 - **Solo** — Explore breach scenarios or prep for your own tabletop at work.
 - **Team Play** — Assign CXO roles to coworkers and walk through a breach together.
 - **Learning Tool** — Great for understanding how legal, technical, and business decisions intersect during an incident.
 
-> 📢 Perfect for tabletop first-timers or folks who want to see what executive crisis response actually looks like.  
+> 📢 Perfect for tabletop first-timers or folks who want to see what executive crisis response actually looks like.
 {: .notice--success}
 
 ---
 
-## 🚀 Try It in ChatGPT
+## Try It in ChatGPT
 
 I built a custom GPT that runs the game, acts as the *Incident Master*, and guides gameplay:
 
 👉 [Launch Cyber Crisis: A CXO’s Quest in ChatGPT](https://chatgpt.com/g/g-67eb431e39e881919e375401ea44d7f2-cyber-crisis-a-cxo-s-quest)
 
 > 💬 Ask it questions. Push its logic. Step out of the checkbox.  
-The more creative you get, the more dynamic the session becomes.  
+The more creative you get, the more dynamic the session becomes.
 {: .notice--info}
 
 ---
 
-## 🔧 Agent Instructions (for ChatGPT GPT Builder)
+## Agent Instructions (for ChatGPT GPT Builder)
 
-> Below are the prompt instructions I used to build it.  Feel free to tinker and build your own!
+> Below are the prompt instructions I used to build it. Feel free to tinker and build your own!
 
 ```text
 You are a specialized GPT designed to assist in designing, refining, and running **Cyber Crisis: A CXO’s Quest**—a cybersecurity-themed tabletop role-playing game modeled after Dungeons & Dragons. The game supports 1 to 8 players, each roleplaying as a Chief Officer (CEO, CIO, CISO, CFO, COO, CMO, CHRO, CLO) of a fictional enterprise facing escalating cyber threats. One player acts as the Incident Master (IM), guiding the narrative and adjudicating outcomes like a Dungeon Master.

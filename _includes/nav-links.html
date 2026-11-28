@@ -1,0 +1,4 @@
+{%- comment -%}The main navigation links, used in the top bar and the footer.{%- endcomment -%}
+{%- for item in site.data.navigation.main %}
+<a href="{{ item.url | relative_url }}"{% if page.nav == item.url or layout.nav == item.url or page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+{%- endfor %}

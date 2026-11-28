@@ -1,0 +1,27 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign p = site.data.profile -%}
+# {{ site.title }}
+
+> {{ p.name }} ({{ p.handle }}): {{ p.byline }}
+
+This is a personal site. The home page says what {{ p.name }} is working on now; the posts cover identity and access management, careers in tech, AI and assorted technical notes. Text may be quoted with a link back to the page it came from.
+
+## Pages
+
+- [Now]({{ "/" | absolute_url }}): what {{ p.name }} is working on, writing about and enjoying
+- [Posts]({{ "/posts/" | absolute_url }}): every post, newest first, with topic filter and search
+- [About]({{ "/about/" | absolute_url }}): background, projects and interests
+- [RSS feed]({{ "/feed.xml" | absolute_url }})
+
+## Posts
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | absolute_url }}) ({{ post.date | date: "%Y-%m-%d" }}): {{ post.excerpt | strip_html | strip_newlines | strip }}
+{%- endfor %}
+
+## Elsewhere
+{% for link in site.data.links %}
+- [{{ link.label }}]({{ link.url }})
+{%- endfor %}

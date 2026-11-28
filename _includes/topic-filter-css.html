@@ -1,0 +1,9 @@
+{%- comment -%}CSS-only topic filter for the posts list, written from _data/topics.yml.{%- endcomment -%}
+<style>
+#f-all:checked ~ .filter [for="f-all"]{% for t in site.data.topics %}, #f-{{ t.id }}:checked ~ .filter [for="f-{{ t.id }}"]{% endfor %} { background: var(--navy); border-color: var(--navy); color: var(--ground); }
+#f-all:checked ~ .filter [for="f-all"] .n{% for t in site.data.topics %}, #f-{{ t.id }}:checked ~ .filter [for="f-{{ t.id }}"] .n{% endfor %} { color: inherit; opacity: .75; }
+#f-all:focus-visible ~ .filter [for="f-all"]{% for t in site.data.topics %}, #f-{{ t.id }}:focus-visible ~ .filter [for="f-{{ t.id }}"]{% endfor %} { outline: 3px solid var(--teal); outline-offset: 3px; }
+{% for t in site.data.topics %}#f-{{ t.id }}:checked ~ .years li:not(.is-{{ t.id }}), #f-{{ t.id }}:checked ~ .years .year:not(.has-{{ t.id }}) { display: none; }
+#f-{{ t.id }}:checked ~ .empty[data-topic="{{ t.id }}"] { display: block; }
+{% endfor %}
+</style>

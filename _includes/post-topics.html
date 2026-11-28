@@ -1,0 +1,5 @@
+{%- comment -%}Sets `ids` (list of topic ids), `lanes` (the same, space-separated) and `lane_labels` for include.post. A post with no known topic falls into the last lane.{%- endcomment -%}
+{%- assign lanes = "" -%}{%- assign lane_labels = "" -%}
+{%- for t in site.data.topics -%}{%- if include.post.topics contains t.id -%}{%- assign lanes = lanes | append: t.id | append: " " -%}{%- assign lane_labels = lane_labels | append: t.label | append: ", " -%}{%- endif -%}{%- endfor -%}
+{%- if lanes == "" -%}{%- assign last = site.data.topics | last -%}{%- assign lanes = last.id -%}{%- assign lane_labels = last.label | append: ", " -%}{%- endif -%}
+{%- assign lanes = lanes | strip -%}{%- assign n = lane_labels | size | minus: 2 -%}{%- assign lane_labels = lane_labels | slice: 0, n -%}{%- assign ids = lanes | split: " " -%}

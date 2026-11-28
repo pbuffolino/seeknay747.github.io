@@ -1,0 +1,4 @@
+{%- comment -%}Rows of the home page's "Latest posts" for one view. Usage: {% include latest-rows.html posts=list for="work-only" %}{%- endcomment -%}
+{%- for post in include.posts limit: 6 %}
+<li{% include for.html side=include.for %}><a class="post" href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time><span class="title">{{ post.title | escape }}</span><span class="mins">{% include read-time.html post=post %}</span></a></li>
+{%- endfor %}

@@ -1,0 +1,14 @@
+{%- comment -%}The page head with the two-sided name and picture. Home page only.{%- endcomment -%}
+{%- assign p = site.data.profile -%}
+<div class="wrap inset who">
+  <div class="who__pic" role="img" aria-label="{{ p.name | escape }}">
+    <img class="who__face" src="{{ p.avatar | relative_url }}" width="152" height="152" alt="">
+    <img class="who__photo" src="{{ p.photo | relative_url }}" width="304" height="304" alt="">
+  </div>
+  <div>
+    <h1 class="who__name"><button class="pick" type="button" data-pick="pat" aria-pressed="false">{{ p.name }}</button> <span class="slash" aria-hidden="true">/</span> <button class="pick handle" type="button" data-pick="seeknay" aria-pressed="false">{{ p.handle }}</button></h1>
+    <p class="who__role"><span data-for="combined-only">{{ p.views.both.role }}</span><span data-for="work-only">{{ p.views.pat.role }}</span><span data-for="personal-only">{{ p.views.seeknay.role }}</span></p>
+    <p class="who__fact"><span data-for="combined-only">{{ p.views.both.fact }}</span><span data-for="work-only">{{ p.views.pat.fact }}</span><span data-for="personal-only">{{ p.views.seeknay.fact }}</span> <button class="reset" type="button" data-pick="both">Show both sides</button></p>
+  </div>
+  <p class="who__date">Updated <time datetime="{{ p.updated | date: '%Y-%m' }}">{{ p.updated | date: "%B %Y" }}</time></p>
+</div>

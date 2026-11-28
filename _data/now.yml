@@ -1,0 +1,111 @@
+# The lists on the home page and the About page.
+#
+# Every item may carry `side`, which decides where it shows:
+#   both (default)   everywhere
+#   work / personal  on that side and in the combined view (work = Pat, personal = seeknay)
+#   work-only / personal-only / combined-only   in that one view
+#
+# Item fields: name (bold), text (the rest of the home-page line), icon (a name
+# from _includes/sprite.html), url (optional), and for the About page: about_name,
+# detail and link_label.
+- id: work
+  title: Working on
+  band: navy
+  items:
+    - name: Workforce identity architecture.
+      about_name: Workforce identity architecture
+      detail: System design for the identity systems a complex organization runs on.
+      text: System design for a complex organization.
+      icon: fingerprint
+      side: work-only
+    - name: AI tooling, rollout and adoption,
+      about_name: AI tooling, rollout and adoption
+      detail: Bringing AI tools into the organization with identity and security built in from the start.
+      text: with identity and security built in from the start.
+      icon: robot
+      side: work-only
+    - name: "Identity security and governance:"
+      about_name: Identity security and governance
+      detail: Policy, practice and administration for workforce identity.
+      text: policy, practice and administration for the workforce.
+      icon: shield-halved
+      side: work-only
+    - name: Automation
+      about_name: Automation
+      detail: Taking manual work out of identity operations.
+      text: that takes manual work out of identity operations.
+      icon: screwdriver-wrench
+      side: work-only
+    - name: Three small iPhone and iPad games,
+      about_name: Three iPhone and iPad games
+      text: "in TestFlight beta: Fish in the Sea, Word Finding Adventures and Training Mathematics."
+      detail: Fish in the Sea, Word Finding Adventures and Training Mathematics. All three are small, and all three are in TestFlight beta, which is invite-only for now.
+      icon: gamepad
+      side: personal
+    - name: winrescue-mac
+      text: gets files off a Windows drive on a Mac without writing to it.
+      detail: Recovers files from a Windows drive (NTFS or BitLocker) on a Mac, without writing to the source drive.
+      icon: github
+      url: https://github.com/pbuffolino/winrescue-mac
+      link_label: winrescue-mac on GitHub
+    - name: mac-package-updater
+      text: updates the common macOS package managers in one run.
+      detail: Updates the common macOS package managers in one run, with a security audit.
+      icon: github
+      url: https://github.com/pbuffolino/mac-package-updater
+      link_label: mac-package-updater on GitHub
+    - name: ios-contact-cleaner
+      text: "is an early prototype that tidies iPhone contacts in the browser. Nothing is uploaded."
+      detail: An early prototype that de-dupes, merges and tidies iPhone contacts in the browser. Nothing is uploaded.
+      icon: github
+      url: https://github.com/pbuffolino/ios-contact-cleaner
+      link_label: ios-contact-cleaner on GitHub
+    - name: Career and tech videos
+      text: on TikTok, including a PowerShell basics series.
+      detail: Short videos on careers and tech, including a PowerShell basics series.
+      icon: tiktok
+      url: https://www.tiktok.com/@seeknay747
+      link_label: "@seeknay747 on TikTok"
+      side: personal
+    - name: Home Assistant
+      about_name: Home automation
+      text: automations around the house.
+      detail: Automations around the house with Home Assistant.
+      icon: house-signal
+      side: personal
+    - name: "The day job:"
+      text: workforce identity architecture, identity security and governance, and AI tooling and adoption.
+      icon: briefcase
+      side: combined-only
+
+- id: enjoy
+  title: Enjoying
+  about_title: Outside work
+  band: sky
+  side: personal
+  items:
+    - name: Writing PowerShell.
+      about_name: Writing PowerShell
+      detail: I have never been a developer, but I really enjoy writing PowerShell.
+      text: Never been a developer, still love it.
+      icon: terminal
+    - name: Pour-over coffee
+      about_name: Brewing coffee and espresso
+      text: and espresso.
+      detail: A few years back I picked up pour-over coffee and espresso brewing as a hobby.
+      icon: mug-hot
+    - name: Diablo 4,
+      about_name: Playing PC games
+      detail: My current go-to game is Diablo 4, when I can get time to play.
+      text: when I can get the time.
+      icon: gamepad
+    - name: Posting on TikTok.
+      about_name: Posting on TikTok
+      text: Good public-speaking practice.
+      detail: I started a small channel for fun, posting Career and TechTok content, and it has been a great public-speaking exercise. I have met some great creators along the way and learned a lot in the process.
+      icon: tiktok
+    - name: Star Trek.
+      about_name: Watching Star Trek
+      detail: "I'm a huge Star Trek fan. My ranking: TNG > Voyager > DS9 > Picard > TOS > Discovery."
+      text: "TNG > Voyager > DS9 > Picard > TOS > Discovery."
+      icon: shuttle-space

@@ -1,0 +1,44 @@
+# The site checks, run on every pull request to master.
+#
+# Kept deliberately small: one job, one runner, no schedule, no matrix, no artifacts,
+# superseded runs cancelled, ten-minute cap. Standard runners are free for public
+# repositories; the repository guard stops it running anywhere else (a private copy
+# would spend included minutes).
+name: checks
+
+on:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: site
+    if: github.repository == 'pbuffolino/seeknay747.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      # Front matter, privacy, production build, link and image checks.
+      - name: Site checks
+        run: bash script/check-local.sh native
+      # The github-pages pin should match what GitHub Pages runs. Warn, never fail.
+      - name: Compare the github-pages pin with GitHub Pages
+        continue-on-error: true
+        run: |
+          live=$(curl -fsS --max-time 15 https://pages.github.com/versions.json | ruby -rjson -e 'puts JSON.parse(STDIN.read)["github-pages"]')
+          pinned=$(sed -n 's/^gem "github-pages", "= \([0-9]*\)".*/\1/p' Gemfile)
+          [ "$live" = "$pinned" ] || echo "::warning::Gemfile pins github-pages $pinned but GitHub Pages runs $live. Update the pin."

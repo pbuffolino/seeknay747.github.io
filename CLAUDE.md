@@ -7,7 +7,7 @@ AI guide; the `README.md` is for humans and links here.
 
 - **Live site:** https://seeknay.com
 - **Repo:** `pbuffolino/seeknay747.github.io` — **PUBLIC**
-- **Stack:** Jekyll 3.10.0 (via the pinned `github-pages` 232 gem) + **Minimal Mistakes remote theme** (`remote_theme: mmistakes/minimal-mistakes`), skin `air`.
+- **Stack:** Jekyll 3.10.0 (via the pinned `github-pages` 232 gem) with the site's **own layouts** in `_layouts/` (no remote theme).
 - **Hosting/deploy:** GitHub Pages builds automatically from the **`master`** branch. There is no separate deploy step — merging to `master` publishes the site.
 
 ## Public repo — security & privacy first
@@ -22,29 +22,50 @@ This repo is public; everything committed is world-readable forever (git history
 ## Local development
 
 ```bash
-bundle install
-bundle exec jekyll serve   # http://localhost:4000
+script/preview.sh            # http://127.0.0.1:4000, Docker, no Ruby needed on the host
+script/preview.sh --refresh  # first run or after a Gemfile change (downloads gems)
 ```
+
+With Ruby 3.3 on the host, `bundle install && bundle exec jekyll serve` also works.
 
 `_config.yml` is **not** auto-reloaded — restart the server after editing it.
 
 ## Repository layout
 
-- `_config.yml` — site config (author, social, analytics, plugins, defaults). Restart server after changes.
-- `_posts/` — blog posts, filename `YYYY-MM-DD-title.md`.
-- `_pages/` — static pages (`about.md`, `404.md`, archives).
-- `_includes/` — partials that **override** matching theme files (e.g. `head/custom.html`, `analytics-providers/google-gtag.html`).
-- `assets/css/main.scss` — imports the theme skin + local style overrides (glassmorphism, fonts).
-- `assets/images/` — post images, avatar, favicon.
-- `_data/navigation.yml` — main nav.
-- `script/check-local.sh` — local front-matter, production build and HTML-Proofer checks.
+- `_config.yml`: site config and defaults. Restart the server after changes.
+- `_posts/`: blog posts, filename `YYYY-MM-DD-title.md`.
+- `_pages/`: static pages (`about.md`, `404.md`, the posts list).
+- `_layouts/`: `default` (shell), `home`, `posts`, `post`, `about`, `page`.
+- `_includes/`: `head`, `top`, `foot`, `who` (two-sided name and picture), `block` (one home-page list), `lead`, `icon`, `sprite` (all icons), `for` (side attribute), `nav-links`, `video` and `youtube` (media in posts), topic helpers.
+- `_data/profile.yml`: name, role lines per side, pictures, the "Updated" date.
+- `_data/now.yml`: the Working on and Enjoying lists (home and About pages).
+- `_data/topics.yml`: topic lanes. `_data/links.yml`: footer links. `_data/navigation.yml`: main nav.
+- `assets/css/site.css`: the one stylesheet (tokens first, sides in section 13). `assets/js/site.js`: side switch, contents list.
+- `assets/fonts/`, `assets/icons/` (licences), `assets/images/`.
+- `search.json`: the search index for the posts page.
+- `robots.txt`, `llms.txt` (a plain-text guide to the site for AI tools), `CNAME`.
+- `script/check-local.sh`: the local gate (front matter, privacy, production build, HTML-Proofer).
+- `script/share-images.rb` + `script/share-card.html`: make the link-preview cards in `assets/images/share/`.
+- `script/preview.sh`: build and serve locally at http://127.0.0.1:4000 with the gate's Ruby image.
 
-## Remote theme — how to customize
+## Two sides: Pat / seeknay
 
-The theme lives remotely; you cannot edit its files here. To change a theme partial,
-**create a local file at the same path** and it overrides the remote one (e.g. drop
-`_includes/footer.html` to override the theme footer). Prefer `_config.yml` skin/settings
-before overriding files. Theme docs: https://mmistakes.github.io/minimal-mistakes/docs/configuration/
+The site has three views chosen by `<html data-side>`: `both` (combined, the default),
+`pat` (work, light) and `seeknay` (after hours, dark). Clicking a name on the home page
+switches; `?side=pat` or `?side=seeknay` links straight to one.
+
+Content is placed with one tag, `side`. `work` is the Pat side and `personal` is the seeknay side:
+
+| value | shows in |
+|---|---|
+| `both` (default) | everywhere |
+| `work`, `personal` | that side and the combined view |
+| `work-only`, `personal-only`, `combined-only` | that one view (data items only) |
+
+- **Posts:** `side: work | personal | both` in front matter, plus `topics: [careers, identity]` using ids from `_data/topics.yml`. `script/check_front_matter.rb` rejects unknown values.
+- **Lists and links:** add `side:` to any item in `_data/now.yml` or `_data/links.yml`.
+- **Templates:** `{% include for.html side=item.side %}` prints the `data-for` attribute; three CSS rules in section 13 of `site.css` do the hiding. A new topic or list item needs no CSS or template change.
+- **Icons:** `{% include icon.html name="github" %}`; names are the symbols in `_includes/sprite.html` (Font Awesome Free, CC BY 4.0). Always pair an icon with a text label.
 
 ## Post conventions (match existing posts)
 
@@ -61,26 +82,21 @@ tags:
   - iam
   - career-paths
 excerpt: "One-sentence summary used in listings and social previews."
-author_profile: true
-read_time: true
-share: true
-related: true
-toc: true            # table of contents for long posts
-toc_sticky: true
 last_modified_at: 2026-06-27T09:00:00-04:00
+side: work             # work, personal or both (default)
+topics: [careers, identity]   # ids from _data/topics.yml
 ---
 ```
 
-- `layout: single`, `comments: false`, `classes: wide` come from `defaults` in `_config.yml` — no need to repeat them.
+- `layout: post` and `side: both` come from `defaults` in `_config.yml`. Add `side:` and `topics:` to place a post (see "Two sides").
 - Newer posts favor `identity` / `career-development` categories. Keep categories/tags lowercase-hyphenated.
-- For very long posts a **custom collapsible TOC** (HTML `<details>`) is sometimes used instead of the theme TOC — if a post sets `toc: false`, that is intentional; do not flip it back.
+- The layout prints the title and builds the contents list from `##` headings. Do not add old-theme keys (`author_profile`, `toc`, `share`, `related`), inline styles or a hand-made contents list.
 
 ## Plugins / GitHub Pages constraint
 
 GitHub Pages only runs plugins on its [whitelist](https://pages.github.com/versions/).
 Adding a non-whitelisted gem (e.g. `jekyll-algolia`) does **nothing** on the live site.
-Active plugins are listed in `_config.yml` under `plugins:`. Search uses **Lunr**
-(`search_provider: lunr`), which is client-side and needs no backend.
+Active plugins are listed in `_config.yml` under `plugins:`.
 
 ## Skills (in `.claude/skills/`)
 
@@ -90,20 +106,24 @@ Active plugins are listed in `_config.yml` under `plugins:`. Search uses **Lunr*
 
 Typical flow: `new-post` → write content → `publish-post` → after merge, `share-post`.
 
-## Local checks and independent Codex review
+Media in posts: `{% include video.html %}` for short clips and loops (MP4, not GIF) and `{% include youtube.html %}` for embeds; files live in `assets/media/<post file name>/`.
 
-Owner policy (2026-11-03): run `script/check-local.sh` with reviewed Ruby 3.3 and
-installed locked gems. It preserves front-matter validation, the production
-build, root-relative proofing build and HTML/link/image checks. It never installs
-software or publishes the site. Missing runtime/dependencies or failing checks
-block acceptance; report them explicitly rather than claiming a pass.
+## Checks and independent Codex review
 
-Independent native Codex code and security reviewers review the exact candidate
-SHA before merge; record their dispositions and actual local command results in
-the PR. New source changes require fresh evidence. Hosted CI and dependency
-auto-merge are removed. Dependabot still proposes updates, which require local
-checks and Codex review. Preserve branch protections and GitHub Pages deployment
-from `master`; no checks means no hosted execution, not proof of local success.
+This repository uses GitHub Actions for its checks.
+`.github/workflows/checks.yml` runs `script/check-local.sh native` on every pull request
+to `master`: front matter, privacy, production build, root-relative proofing build and
+HTML/link/image checks. It never publishes the site; GitHub Pages still deploys from
+`master`. The Actions budget rules are in `AGENTS.md`; follow them before touching a
+workflow. A failed check, or one that did not run, blocks the merge.
+
+The same gate runs locally (below) for finding problems before pushing.
+
+Changes are tiered in `AGENTS.md`.
+Content changes (posts, images, the listed data files) need passing checks only. For Site
+changes, independent native Codex code and security reviewers review the exact candidate
+SHA before merge, with their dispositions recorded in the PR. New source changes require
+fresh evidence. Dependabot proposes gem and Action updates; they run the same checks.
 
 ### Explicit local Linux gate
 
@@ -120,7 +140,7 @@ owned scratch for dependencies/builds, no ports, no host credentials/socket/HOME
 no added capabilities, a read-only root and no-new-privileges. It is capped at
 2 CPU, 2 GiB memory, 128 processes, 2 GiB scratch and 20 minutes. Standard upper/lower proxy environment values are explicitly emptied so Docker
 client proxy configuration cannot inject host credentials into the container. Public network
-access is needed for gems and the configured remote theme; no host network/TLS
+access is needed for gems; no host network/TLS
 policy changes are made. Only this run's container and staging are cleaned up.
 
 The container installs the unchanged Gemfile, then runs every native gate step:

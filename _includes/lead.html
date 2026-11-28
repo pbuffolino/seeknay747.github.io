@@ -1,0 +1,8 @@
+{%- assign post = include.post -%}
+{%- if post %}
+<article class="lead"{% include for.html side=include.for %}>
+  <h2 class="lead__title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+  <p class="lead__sum">{{ post.excerpt | strip_html | strip | truncate: 200 }}</p>
+  <p class="meta"><span><b>Newest post</b></span><span>{% include icon.html name="calendar" %}<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time></span><span>{% include icon.html name="clock" %}{% include read-time.html post=post %} read</span><span class="go" aria-hidden="true">Read it {% include icon.html name="arrow-right" %}</span></p>
+</article>
+{%- endif %}

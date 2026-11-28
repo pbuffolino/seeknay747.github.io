@@ -1,0 +1,29 @@
+# "Find me elsewhere" in the footer. `side` works as in _data/now.yml.
+- label: LinkedIn
+  note: Professional profile
+  icon: linkedin
+  url: https://www.linkedin.com/in/pasqualebuffolino/
+- label: TikTok
+  note: "@seeknay747"
+  icon: tiktok
+  url: https://www.tiktok.com/@seeknay747
+- label: Twitter
+  note: "@seeknay"
+  icon: x-twitter
+  url: https://x.com/seeknay
+- label: GitHub
+  note: Open-source utilities
+  icon: github
+  url: https://github.com/pbuffolino
+- label: YouTube
+  note: "@Seeknay747"
+  icon: youtube
+  url: https://www.youtube.com/@Seeknay747
+- label: Bluesky
+  note: "@seeknay.com"
+  icon: bluesky
+  url: https://bsky.app/profile/seeknay.com
+- label: Instagram
+  note: "@seeknay747"
+  icon: instagram
+  url: https://www.instagram.com/seeknay747

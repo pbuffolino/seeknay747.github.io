@@ -1,0 +1,7 @@
+{%- comment -%}
+A YouTube video in a post, loaded from the cookie-free domain and only when it scrolls into view.
+  {% include youtube.html id="EtAfqEAlJkk" title="PowerShell basics, part 1" %}
+{%- endcomment -%}
+<figure class="media media--embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ include.id }}" title="{{ include.title | escape }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>

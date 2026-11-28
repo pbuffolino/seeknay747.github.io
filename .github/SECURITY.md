@@ -34,5 +34,3 @@ In scope:
 Out of scope:
 
 - Issues in third-party platforms linked from the site (social networks, etc.).
-- The Minimal Mistakes theme upstream — report those to
-  [mmistakes/minimal-mistakes](https://github.com/mmistakes/minimal-mistakes).

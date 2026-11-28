@@ -1,0 +1,20 @@
+# Who the site is about. `views` holds the lines under the name for each side.
+name: Pat
+handle: seeknay
+years: "14+"
+avatar: /assets/images/pat-avatar-304.jpg
+avatar_alt: "Illustrated portrait of Pat: dark glasses, a teal and navy plaid shirt, on a sky-blue ground."
+photo: /assets/images/pat-photo-608.jpg
+photo_alt: "Photograph of Pat: dark-rimmed glasses and a green plaid shirt."
+updated: 2026-11-01        # OWNER: change whenever _data/now.yml changes
+views:
+  both:
+    role: "Director, Identity and Collaboration"
+    fact: "I design workforce identity and help put AI to work, safely. Pick a name above to see one side of me."
+  pat:
+    role: "Director, Identity and Collaboration"
+    fact: "I design workforce identity systems and lead the safe rollout of AI tooling. 14+ years in IT."
+  seeknay:
+    role: "Career and tech videos, small apps, good coffee"
+    fact: "Same person, after hours. I make videos about careers in tech, build small apps and rank Star Trek series."
+byline: "Director, Identity and Collaboration. 14+ years in IT, now focused on workforce identity, identity security and AI adoption. I also post career and tech videos on TikTok."

@@ -14,13 +14,14 @@ Create a new post in `_posts/` that matches this site's conventions.
    - **Categories** (1–2) — prefer existing taxonomy: `identity`, `career-development`, `security`, `digital-safety`, `powershell`, `scripting`, `automation`, `tech`, `cybersecurity`, `blog`, `podcasts`. Lowercase-hyphenated.
    - **Tags** (2–6) — lowercase-hyphenated.
    - **Excerpt** (one sentence) — used in listings and social previews. Offer to draft one from the title.
-   - **Long post?** — if yes, include `toc: true` / `toc_sticky: true`.
+   - **Side** — `work` (Pat side), `personal` (seeknay side) or `both`.
+   - **Topics** — one or more ids from `_data/topics.yml` (`careers`, `identity`, `ai`, `else`).
 
 2. **Compute the filename**: `_posts/YYYY-MM-DD-<slug>.md`
    - Date = today (America/New_York). Get it with `date +%F` if unsure.
    - Slug = title lowercased, spaces → hyphens, strip punctuation/apostrophes.
 
-3. **Write the file** with this front matter (drop `layout`/`comments`/`classes` — they come from `_config.yml` defaults):
+3. **Write the file** with this front matter (`layout` comes from `_config.yml` defaults; the contents list is built automatically from `##` headings):
 
    ```yaml
    ---
@@ -31,19 +32,17 @@ Create a new post in `_posts/` that matches this site's conventions.
    tags:
      - <tag>
    excerpt: "<one-sentence summary>"
-   author_profile: true
-   read_time: true
-   share: true
-   related: true
-   toc: true            # only for long posts; omit otherwise
-   toc_sticky: true     # only for long posts; omit otherwise
    last_modified_at: <YYYY-MM-DD>T09:00:00-04:00
+   side: <work|personal|both>
+   topics: [<topic-id>]
    ---
 
-   <!-- Draft body here. Use ## headings so the TOC populates. -->
+   <!-- Draft body here. Start sections at ## (the layout prints the title); the contents list is built from them. -->
    ```
 
-4. **Confirm** the file path back to the user and offer to open it for writing the body.
+4. **Make the link-preview card**: `ruby script/share-images.rb` (re-run with `--force` if the title changes later).
+
+5. **Confirm** the file path back to the user and offer to open it for writing the body. `script/preview.sh` shows the site locally.
 
 ## Guardrails
 - Never set a future date in production-facing posts unless the user explicitly wants a scheduled/unpublished draft.

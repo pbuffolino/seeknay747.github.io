@@ -1,0 +1,1 @@
+{%- assign mins = include.post.content | strip_html | number_of_words | divided_by: 200.0 | ceil | at_least: 1 -%}{{ mins }} min
