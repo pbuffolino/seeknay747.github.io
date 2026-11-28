@@ -1,15 +1,18 @@
-{%- comment -%}Home page: live follower counts, filled in by site.js from the links page's public file.
-Stays hidden without JavaScript or when the file cannot be read.{%- endcomment -%}
+{%- comment -%}Home page: follower counts. The numbers built in here are the last-known ones from
+_data/links.yml; site.js replaces them with the links page's live file when it can be read.{%- endcomment -%}
 {%- assign p = site.data.profile -%}
-<section class="wrap reach" aria-labelledby="h-reach" data-reach="{{ p.metrics_url | escape }}" hidden>
+{%- assign nets = site.data.links | where_exp: "link", "link.count" -%}
+{%- assign total = 0 -%}
+{%- for link in nets %}{% assign total = total | plus: link.count %}{% endfor -%}
+<section class="wrap reach" aria-labelledby="h-reach" data-reach="{{ p.metrics_url | escape }}">
   <div class="reach__total">
     <h2 class="vh" id="h-reach">Audience</h2>
-    <p><b data-count="total">0</b> <span>followers across <span data-reach-n>my</span> networks</span></p>
-    <p class="reach__as" data-reach-date hidden></p>
+    <p><b data-reach-total>{% include num.html n=total %}</b> <span>followers across {{ nets | size }} networks</span></p>
+    <p class="reach__as">Counted <time data-reach-date datetime="{{ p.metrics_counted | date: '%Y-%m-%d' }}">{{ p.metrics_counted | date: "%B %-d, %Y" }}</time>.</p>
   </div>
   <ul class="reach__nets">
-    {%- for link in site.data.links %}{% if link.metric %}
-    <li><a href="{{ link.url | escape }}">{% include icon.html name=link.icon class="icon--list" %}<b data-count="{{ link.metric }}">0</b><span>{{ link.label }}</span></a></li>
-    {%- endif %}{% endfor %}
+    {%- for link in nets %}
+    <li><a href="{{ link.url | escape }}">{% include icon.html name=link.icon class="icon--list" %}<b data-count="{{ link.metric }}" data-value="{{ link.count }}">{% include num.html n=link.count %}</b><span>{{ link.label }}</span></a></li>
+    {%- endfor %}
   </ul>
 </section>

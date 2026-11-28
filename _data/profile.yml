@@ -20,3 +20,4 @@ views:
 byline: "Director, Identity and Collaboration. 14+ years in IT, now focused on workforce identity, identity security and AI adoption. I also post career and tech videos on TikTok."
 # Follower counts, refreshed daily by the links page. The home page reads this file in the browser.
 metrics_url: https://links.seeknay.com/assets/social-metrics.json
+metrics_counted: 2026-11-28   # when the `count` values in links.yml were last read

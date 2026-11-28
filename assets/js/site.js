@@ -121,32 +121,44 @@
       if (fromFooter) reopen.focus();
     });
   }
-  // Home page: live follower counts from the links page's public file. The strip
-  // stays hidden if the file cannot be read; a network without a count is dropped.
+  // Home page: follower counts. The page carries the last-known numbers; they count up
+  // once, and the links page's live file replaces them when it answers in time.
   var reach = document.querySelector('[data-reach]');
-  if (reach) fetch(reach.dataset.reach, { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (data) {
-    var total = 0, n = 0, fmt = new Intl.NumberFormat('en-US'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var count = function (k) { var c = data[k] && data[k].count; return Number.isSafeInteger(c) && c >= 0 ? c : null; };
-    Object.keys(data).forEach(function (k) { var c = count(k); if (c !== null) { total += c; n++; } });
-    if (!n) return;
-    var jobs = [];
-    reach.querySelectorAll('[data-count]').forEach(function (el) {
-      var c = el.dataset.count === 'total' ? total : count(el.dataset.count);
-      if (c === null) el.closest('li').remove(); else jobs.push([el, c]);
-    });
-    reach.querySelector('[data-reach-n]').textContent = n;
-    var when = new Date(data.updatedAt);
-    var as = reach.querySelector('[data-reach-date]');
-    if (!isNaN(when)) { as.textContent = 'Counted ' + when.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '.'; as.hidden = false; }
-    reach.hidden = false;
-    // Count up once, unless the visitor asked for reduced motion.
-    var start = performance.now(), tick = function (now) {
-      var t = still ? 1 : Math.min(1, (now - start) / 1100), e = 1 - Math.pow(1 - t, 4);
-      jobs.forEach(function (j) { j[0].textContent = fmt.format(Math.round(j[1] * e)); });
-      if (t < 1) requestAnimationFrame(tick);
+  if (reach) {
+    var cells = [].slice.call(reach.querySelectorAll('[data-count]')), sum = reach.querySelector('[data-reach-total]');
+    var fmt = new Intl.NumberFormat('en-US'), started = performance.now(), settled;
+    var paint = function (share) {
+      var total = 0;
+      cells.forEach(function (el) { total += +el.dataset.value; el.textContent = fmt.format(Math.round(el.dataset.value * share)); });
+      sum.textContent = fmt.format(Math.round(total * share));
     };
-    tick(start);
-  }).catch(function () {});
+    var tick = function (now) {
+      var t = Math.min(1, (now - started) / 1100);
+      paint(1 - Math.pow(1 - t, 4));
+      if (t < 1) requestAnimationFrame(tick); else settled = true;
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) settled = true; else requestAnimationFrame(tick);
+    if (window.AbortController) {
+      var cut = new AbortController(), giveUp = setTimeout(function () { cut.abort(); }, 3000);
+      fetch(reach.dataset.reach, { credentials: 'omit', signal: cut.signal }).then(function (r) {
+        if (!r.ok) throw new Error('unavailable');
+        return r.json();
+      }).then(function (data) {
+        clearTimeout(giveUp);
+        var stamp = reach.querySelector('[data-reach-date]'), when = new Date(typeof data.updatedAt === 'string' ? data.updatedAt : NaN);
+        if (isNaN(when)) return;
+        cells.forEach(function (el) {
+          var c = data[el.dataset.count] && data[el.dataset.count].count;
+          if (Number.isSafeInteger(c) && c >= 0) el.dataset.value = c;
+        });
+        if (when > new Date(stamp.dateTime)) {
+          stamp.dateTime = when.toISOString().slice(0, 10);
+          stamp.textContent = when.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+        }
+        if (settled) paint(1);
+      }).catch(function () {});
+    }
+  }
 
   // Looping videos: visitors who ask for reduced motion get controls instead of autoplay.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
