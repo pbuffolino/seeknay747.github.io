@@ -488,8 +488,12 @@ a.row:focus-visible, .post:focus-visible, .link:focus-visible { outline-offset: 
   cursor: pointer;
 }
 .consent button:hover { background: var(--sky); border-color: var(--sky); }
+.consent :focus-visible { outline-color: var(--sky); }
+@media print { .consent { display: none; } }
 @media (max-width: 40rem) {
-  .consent { inset-inline: 0; bottom: 0; border-inline: 0; border-bottom: 0; }
+  .consent { inset-inline: 0; bottom: 0; border-inline: 0; border-bottom: 0; padding-bottom: calc(var(--s-4) + env(safe-area-inset-bottom)); }
+  /* Keep the footer reachable while the bar is open */
+  body:has(.consent:not([hidden])) { padding-bottom: 10rem; }
   .consent__actions { flex: 1; }
   .consent button { flex: 1; }
 }

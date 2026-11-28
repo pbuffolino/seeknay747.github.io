@@ -5,12 +5,12 @@
 </head>
 <body>
 {% include sprite.html %}
+{% include consent.html %}
 {% include top.html %}
 <main id="main">
 {{ content }}
 </main>
 {% include foot.html %}
-{% include consent.html %}
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

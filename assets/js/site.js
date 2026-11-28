@@ -92,17 +92,10 @@
   // in production). The choice is kept in this browser and can be changed from the footer.
   var banner = document.querySelector('[data-consent]'), reopen = document.querySelector('[data-consent-open]');
   if (banner && reopen) {
-    var saved = null; try { saved = localStorage.getItem('analytics_consent'); } catch (e) {}
-    banner.hidden = saved === 'granted' || saved === 'denied';
-    reopen.hidden = false;
-    reopen.addEventListener('click', function () { banner.hidden = false; banner.querySelector('button').focus(); });
-    banner.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-consent-set]'); if (!b) return;
-      var value = b.dataset.consentSet;
-      try { localStorage.setItem('analytics_consent', value); } catch (err) {}
-      banner.hidden = true;
-      if (value === 'granted') { if (window.loadAnalytics) window.loadAnalytics(); return; }
-      // Declined: stop any running tag and remove its cookies from this host and its parents.
+    var fromFooter = false;
+    var saved = function () { try { return localStorage.getItem('analytics_consent'); } catch (e) { return null; } };
+    // Not accepted: stop any running tag and remove its cookies from this host and its parents.
+    var stop = function () {
       if (window.analyticsId) window['ga-disable-' + window.analyticsId] = true;
       window.gtag = undefined;
       var host = location.hostname.split('.');
@@ -111,6 +104,21 @@
         document.cookie = name + '=; Max-Age=0; path=/';
         for (var i = 0; i < host.length - 1; i++) document.cookie = name + '=; Max-Age=0; path=/; domain=' + host.slice(i).join('.');
       });
+    };
+    var act = function (value) { if (value === 'granted') { if (window.loadAnalytics) window.loadAnalytics(); } else stop(); };
+    // Also runs when the choice changes in another tab or the page returns from the back/forward cache.
+    var sync = function () { var v = saved(); banner.hidden = v === 'granted' || v === 'denied'; act(v); };
+    sync();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) sync(); });
+    window.addEventListener('storage', function (e) { if (e.key === 'analytics_consent') sync(); });
+    reopen.hidden = false;
+    reopen.addEventListener('click', function () { fromFooter = true; banner.hidden = false; banner.querySelector('button').focus(); });
+    banner.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-consent-set]'); if (!b) return;
+      try { localStorage.setItem('analytics_consent', b.dataset.consentSet); } catch (err) {}
+      banner.hidden = true;
+      act(b.dataset.consentSet);
+      if (fromFooter) reopen.focus();
     });
   }
 
