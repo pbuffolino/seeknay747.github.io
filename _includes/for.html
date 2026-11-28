@@ -1,0 +1,1 @@
+{% comment %}Prints the data-for attribute for a tagged item. Usage: {% include for.html side=item.side %}{% endcomment %}{% if include.side and include.side != "both" %} data-for="{{ include.side }}"{% endif %}

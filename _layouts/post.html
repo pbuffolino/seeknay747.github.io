@@ -1,0 +1,49 @@
+---
+layout: default
+nav: /posts/
+---
+{%- include post-topics.html post=page -%}
+<article>
+  <div class="wrap inset crumb">
+    <a href="{{ '/posts/' | relative_url }}">{% include icon.html name="arrow-right" %}All posts</a>
+  </div>
+
+  <header class="wrap arthead">
+    <div class="band band--navy">
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.excerpt %}<p class="dek">{{ page.excerpt | strip_html | strip }}</p>{% endif %}
+    </div>
+    <div class="band band--teal">
+      <p class="meta"><span><img class="byline__face" src="{{ site.data.profile.avatar | relative_url }}" width="36" height="36" alt=""><b>{{ site.data.profile.name }}</b></span>{% for t in site.data.topics %}{% if ids contains t.id %}<span>{% include icon.html name=t.icon %}{{ t.label }}</span>{% endif %}{% endfor %}</p>
+    </div>
+    <div class="band band--sky">
+      <p class="meta"><span>{% include icon.html name="calendar" %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></span><span>{% include icon.html name="clock" %}{% include read-time.html post=page %} read</span></p>
+    </div>
+  </header>
+
+  <div class="wrap article">
+    <details class="toc" data-toc open hidden>
+      <summary>{% include icon.html name="list" %}Contents{% include icon.html name="chevron-right" class="chev" %}</summary>
+      <nav aria-label="Contents"><ol></ol></nav>
+    </details>
+    <div class="article__body">
+      <div class="prose">
+        {{ content }}
+      </div>
+      <div class="endmatter">
+        <nav class="pager" aria-label="More posts">
+          {% if page.previous %}<a class="back" href="{{ page.previous.url | relative_url }}"><span class="dir">{% include icon.html name="arrow-right" %}Older post</span><b>{{ page.previous.title | escape }}</b></a>{% else %}<a class="back" href="{{ '/posts/' | relative_url }}"><span class="dir">This is the first post</span><b>See all {{ site.posts | size }} posts</b></a>{% endif %}
+          {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span class="dir">Newer post{% include icon.html name="arrow-right" %}</span><b>{{ page.next.title | escape }}</b></a>{% else %}<a href="{{ '/posts/' | relative_url }}"><span class="dir">This is the newest post</span><b>See all {{ site.posts | size }} posts</b></a>{% endif %}
+        </nav>
+        <aside class="author" aria-labelledby="h-author">
+          <img src="{{ site.data.profile.avatar | relative_url }}" width="80" height="80" alt="Illustrated portrait of Pat.">
+          <div>
+            <h2 id="h-author">{{ site.data.profile.name }} <span class="handle">/ {{ site.data.profile.handle }}</span></h2>
+            <p>{{ site.data.profile.byline }}</p>
+            <a class="more" href="{{ '/about/' | relative_url }}">More about me {% include icon.html name="arrow-right" %}</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</article>

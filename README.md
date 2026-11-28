@@ -2,8 +2,7 @@
 
 Source for [**seeknay.com**](https://seeknay.com) — a personal tech blog on Identity & Access
 Management, security, PowerShell, and career topics. Built with [Jekyll](https://jekyllrb.com/)
-and the [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) remote theme, hosted
-on GitHub Pages.
+and its own layouts (no theme), hosted on GitHub Pages.
 
 > **Working with Claude Code in this repo?** Start with [`CLAUDE.md`](./CLAUDE.md) and
 > [`ANTIPATTERNS.md`](./ANTIPATTERNS.md).
@@ -11,10 +10,11 @@ on GitHub Pages.
 ## Tech stack
 
 - **Jekyll 3.10.0** via the pinned `github-pages` 232 gem (pins versions to match GitHub Pages).
-- **Minimal Mistakes** remote theme (`remote_theme: mmistakes/minimal-mistakes`), skin `air`.
-- **Markdown (Kramdown)** for content, **Liquid** for templating, **SCSS** for style overrides.
-- Client-side **Lunr** search. Plugins: `jekyll-paginate`, `jekyll-sitemap`, `jekyll-gist`,
-  `jekyll-feed`, `jemoji`, `jekyll-include-cache`.
+- **Own layouts** in `_layouts/` and one stylesheet, `assets/css/site.css`. No remote theme.
+- **Markdown (Kramdown)** for content, **Liquid** for templating, data files in `_data/`.
+- Plugins: `jekyll-sitemap`, `jekyll-feed`, `jemoji`.
+- **Two sides:** posts and list items carry a `side` tag (`work`, `personal` or `both`) that
+  decides which view of the site shows them. See "Two sides" in [`CLAUDE.md`](./CLAUDE.md).
 
 ## Local development
 
@@ -27,26 +27,19 @@ bundle exec jekyll serve   # http://localhost:4000
 
 ## Repository layout
 
-| Path | Purpose |
-|---|---|
-| `_config.yml` | Site config: author, social, analytics, plugins, defaults. |
-| `_posts/` | Blog posts — `YYYY-MM-DD-title.md`. |
-| `_pages/` | Static pages (`about`, `404`, archives). |
-| `_includes/` | Local partials that override matching theme files. |
-| `assets/css/main.scss` | Theme skin import + style overrides. |
-| `assets/images/` | Post images, avatar, favicon. |
-| `_data/navigation.yml` | Main navigation. |
-| `script/check_front_matter.rb` | Local guard: required post front matter. |
-| `script/check-local.sh` | Local build + front-matter + HTML-Proofer checks. |
-| `.claude/skills/` | Authoring/publishing automations (see below). |
+See "Repository layout" in [`CLAUDE.md`](./CLAUDE.md).
 
 ## Publishing a post
 
 1. **Draft** — use the `new-post` skill (scaffolds the filename + front matter), then write the body.
-2. **Publish** — use the `publish-post` skill: it validates front matter, builds locally, opens a
-   PR (never pushes to `master` directly), with local build + link/image checks and independent Codex review.
-3. **Merge** — once exact-head local checks and independent Codex code/security reviews pass and the PR is merged, GitHub Pages publishes from `master` automatically.
+   `script/preview.sh` serves the site at http://127.0.0.1:4000.
+2. **Publish** — use the `publish-post` skill: it makes the link-preview card and opens a PR
+   (never pushes to `master` directly). The `checks` workflow runs the gate on the PR.
+3. **Merge** — GitHub Pages publishes from `master` automatically; the skill then checks the build went live.
 4. **Promote** — use the `share-post` skill to draft per-platform social copy.
+
+A post is a Content change and needs only passing checks. Changes to the site itself also need
+independent Codex review. The tiers are in [`AGENTS.md`](./AGENTS.md).
 
 ## Deployment
 
@@ -58,13 +51,8 @@ separate deploy step. Only plugins on the
 
 This is a **public** repository. Never commit secrets, credentials, or private PII; the
 `email:` field in `_config.yml` is intentionally blank. Dependencies are monitored by
-Dependabot. Source checks run locally and Codex reviews changes before merge. To report a vulnerability, see
+Dependabot. A small GitHub Actions workflow checks every pull request; site changes are also reviewed before merge. To report a vulnerability, see
 [`.github/SECURITY.md`](./.github/SECURITY.md).
-
-## Configuration reference
-
-[Minimal Mistakes configuration docs](https://mmistakes.github.io/minimal-mistakes/docs/configuration/).
-Available skins: `default`, `air`, `aqua`, `contrast`, `dark`, `dirt`, `neon`, `mint`, `plum`, `sunrise`.
 
 ## Local validation environments
 

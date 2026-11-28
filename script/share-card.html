@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- The 1200x630 link-preview card. script/share-images.rb opens this in headless
+     Chrome with the title and topic line in the address (#<json>) and screenshots it. -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Schibsted Grotesk"; src: url("../assets/fonts/schibsted-grotesk-latin-var.woff2") format("woff2"); font-weight: 400 900; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-rows: 1fr 118px; background: #13283b; color: #f8fbfd; font-family: "Schibsted Grotesk", system-ui, sans-serif; }
+  main { display: flex; flex-direction: column; justify-content: center; padding: 56px 72px 40px; min-height: 0; }
+  .site { font-size: 26px; font-weight: 700; color: #b4cfdd; margin-bottom: 28px; }
+  h1 { font-size: 92px; line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+  footer { display: grid; grid-template-columns: auto 1fr; font-size: 30px; }
+  footer > div { display: flex; align-items: center; gap: 20px; padding: 0 72px; }
+  .who { background: #1f5a61; font-weight: 800; padding-right: 48px; }
+  .who span { font-weight: 400; opacity: .85; }
+  .who img { width: 70px; height: 70px; border-radius: 14px; display: block; }
+  .kick { background: #c0e4f4; color: #13283b; font-weight: 600; padding-left: 48px; }
+</style>
+<body>
+<main><p class="site">seeknay.com</p><h1 id="t"></h1></main>
+<footer>
+  <div class="who"><img src="../assets/images/pat-avatar-304.jpg" alt="">Pat <span>/ seeknay</span></div>
+  <div class="kick" id="k"></div>
+</footer>
+<script>
+  var d = JSON.parse(decodeURIComponent(location.hash.slice(1) || '%7B%7D')), t = document.getElementById('t'), box = t.parentNode;
+  t.textContent = d.title || 'Pat / seeknay';
+  document.getElementById('k').textContent = d.kicker || '';
+  // Shrink the title until it fits its space.
+  for (var size = 92; size > 44 && box.scrollHeight > box.clientHeight; size -= 4) t.style.fontSize = size + 'px';
+</script>
+</html>

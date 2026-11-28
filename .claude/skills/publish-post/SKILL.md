@@ -5,46 +5,56 @@ description: Validate, build, and open a pull request for a finished seeknay.com
 
 # Publish Post
 
-Take a finished change from the working tree to a reviewable PR. `master` is the deploy
-branch and is protected — **always go through a PR, never push to `master` directly.**
+Take a finished change from the working tree to a merged, verified page. `master` is the
+live site, so **always go through a PR, never push to `master` directly.** The tiers and
+steps are defined in `AGENTS.md` ("Shipping recipe"); this skill walks them.
 
 ## Steps
 
-1. **Run the complete local gate** using the reviewed Ruby 3.3 runtime and installed locked gems:
+1. **Decide the tier** from `git status`: Content (only posts, images and the listed data
+   files) or Site (anything else).
+
+2. **Make the link-preview card** for a new post:
    ```bash
-   script/check-local.sh
+   ruby script/share-images.rb
    ```
-   This checks front matter, production build, root-relative build and HTML-Proofer.
-   Missing prerequisites or failures block release. Do not install software implicitly.
+   Look at the new file in `assets/images/share/`. Add `--force` after changing a title.
 
-2. **Obtain independent native Codex code and security review** of the exact candidate
-   revision. Record actual local command results and review dispositions in the PR;
-   refresh evidence after changing source. The implementing agent does not approve itself.
-
-3. **Branch** off `master` if not already on a feature branch:
+3. **Branch and commit**:
    ```bash
    git checkout -b post/<slug-or-topic>
+   git add -A && git commit -m "feat(blog): <post title>"
    ```
+   (Use `chore:`/`fix:`/`docs:` for non-post changes.) Read the diff for secrets and
+   personal details first: this repository is public.
 
-4. **Commit** with a conventional message:
-   ```bash
-   git add -A
-   git commit -m "feat(blog): <post title>"
-   ```
-   (Use `chore:`/`fix:`/`docs:` for non-post changes.)
-
-5. **Push and open a PR**:
+4. **Push and open the PR**:
    ```bash
    git push -u origin HEAD
    gh pr create --base master --fill
    ```
-   The PR must contain passing exact-head local check evidence and independent Codex reviews before merge. Hosted CI is intentionally absent; never treat that absence as validation.
 
-6. **Report** the PR URL back to the user. After they merge, GitHub Pages publishes from
-   `master` automatically — then suggest the **share-post** skill.
+5. **Wait for the checks** (front matter, privacy, production build, links and images):
+   ```bash
+   gh pr checks --watch
+   ```
+   If they fail, read the log (`gh run view --log-failed`), fix, push again. To catch
+   problems before pushing, `script/check-local.sh docker` runs the same gate locally.
+
+6. **Site tier only:** obtain independent Codex code and security review of the exact head
+   commit and add the dispositions to the PR. The implementing agent does not approve its
+   own work.
+
+7. **After the owner merges, verify it is live**:
+   ```bash
+   gh api repos/pbuffolino/seeknay747.github.io/pages/builds/latest --jq .status   # built
+   ```
+   Then load the post on https://seeknay.com. A failed Pages build is silent. Check the
+   link preview with LinkedIn's Post Inspector if the post will be shared there.
+
+8. **Report** the PR and live URL, then suggest the **share-post** skill.
 
 ## Guardrails
-- Never `git push` to `master` directly; never use `--no-verify` or bypass branch protection.
+- Never `git push` to `master`; never use `--no-verify` or bypass branch protection.
 - Confirm the working tree contains only intended changes (`git status`) before committing.
-- This is a PUBLIC repo: re-check the diff for secrets/PII before pushing.
-- If the build or checks fail, stop and surface the error — don't force the PR through.
+- If the checks fail, stop and surface the error. A check that did not run is not a pass.

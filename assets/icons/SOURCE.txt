@@ -1,0 +1,2 @@
+Font Awesome Free icons, from github.com/FortAwesome/Font-Awesome at commit 14c65a3747d0f3b751f15831fc719236aea8729d.
+Icons: CC BY 4.0. See LICENSE.txt.

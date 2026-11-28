@@ -1,4 +1,4 @@
-# Overlay config used ONLY for the CI link-check build (HTML-Proofer).
+# Overlay config used ONLY for the local link-check build (HTML-Proofer).
 # Forces root-relative URLs so internal links/images render as /path instead of
 # https://seeknay.com/path — that lets HTML-Proofer validate them against _site
 # while still treating real external links as external (and skipping them).

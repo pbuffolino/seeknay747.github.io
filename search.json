@@ -1,0 +1,8 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}The search index for the posts page: one entry per post, all its text in lower case.{%- endcomment -%}
+[{% for post in site.posts %}{%- capture text %}{{ post.title }} {{ post.excerpt }} {{ post.tags | join: " " }} {{ post.categories | join: " " }} {{ post.content }}{% endcapture -%}
+{"u":{{ post.url | relative_url | jsonify }},"t":{{ text | strip_html | normalize_whitespace | downcase | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]

@@ -1,0 +1,9 @@
+{%- comment -%}
+A short video in a post. Loops play silently, like a GIF but far smaller; anything else gets controls.
+  {% include video.html src="/assets/media/<post>/<name>.mp4" poster="/assets/media/<post>/<name>.jpg" alt="What it shows" loop=true caption="Optional caption" %}
+Visitors who ask for reduced motion get controls instead of autoplay (assets/js/site.js).
+{%- endcomment -%}
+<figure class="media">
+  <video src="{{ include.src | relative_url }}"{% if include.poster %} poster="{{ include.poster | relative_url }}"{% endif %} aria-label="{{ include.alt | escape }}" preload="metadata" playsinline{% if include.loop %} loop muted autoplay data-loop{% else %} controls{% endif %}></video>
+  {%- if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

@@ -10,39 +10,35 @@ tags:
   - it-security
   - entry-level
 excerpt: "Explore real-world IAM roles, required skills, and how to build a career in this space."
-author_profile: true
-read_time: true
-share: true
-related: true
-toc: true
-toc_sticky: true
-last_modified_at: 2024-06-09T00:00:00-04:00
+last_modified_at: 2025-06-09T00:00:00-04:00
+side: work
+topics: [careers, identity]
 ---
 
-## 🔐 Introduction
+## Introduction
 
 When people say they “work in Identity,” it can mean a lot of different things, and that’s what makes this field both interesting and confusing for those just starting out. Identity and Access Management (IAM) is about making sure the right people and systems have access to the right things, and nothing more. That might sound simple, but in practice it spans everything from handling logins and managing accounts to enforcing security policies across thousands of users and applications.
 
 This post breaks down the types of IAM jobs that exist today; some technical, some operational, some focused on governance or cloud - and outlines what skills are helpful for each. I also included examples pulled from real job listings to show how these roles show up in the wild. If you’re curious about IAM, switching roles, or just figuring out where to start, I hope this gives you a useful jumping-off point.
 
 > 👥 **Workforce vs Customer Identity**
-> 
-> The role breakdowns in this article mostly focus on **Workforce IAM**, which covers access for employees, contractors, service accounts, etc.  
 >
-> **Customer IAM (CIAM)** involves many of the same tools and titles, but the work is centered on user sign-up flows, privacy, consent, and fraud protection for external users. 
+> The role breakdowns in this article mostly focus on **Workforce IAM**, which covers access for employees, contractors, service accounts, etc.
+>
+> **Customer IAM (CIAM)** involves many of the same tools and titles, but the work is centered on user sign-up flows, privacy, consent, and fraud protection for external users.
 >
 > I'm not breaking every role out by identity type, but it’s worth knowing the difference as you explore this space.
 {: .notice--info}
 
 ---
 
-## 🔍 A Quick Note on Role Scope
+## A Quick Note on Role Scope
 
 In larger organizations, you’ll often find specialized IAM roles like the ones described below, each focused on a specific area such as governance, engineering, or architecture. In medium or smaller companies, these responsibilities are often combined into hybrid roles. For example, instead of a dedicated Identity and Access Management Administrator, you might see a System Administrator or Cloud Engineer managing access control as part of their broader responsibilities. Job titles and scopes can vary depending on company size, team structure, and priorities.
 
 ---
 
-### 👩‍💼 Identity and Access Management (IAM) Analyst
+### Identity and Access Management (IAM) Analyst
 
 **Responsibilities:**
 
@@ -72,10 +68,9 @@ In larger organizations, you’ll often find specialized IAM roles like the ones
 - Identity and Access Risk Analyst
 - Security Analyst – Identity and Access Management
 
-
 ---
 
-### 🛠️ Identity and Access Management (IAM) Administrator
+### Identity and Access Management (IAM) Administrator
 
 **Responsibilities:**
 
@@ -106,10 +101,9 @@ In larger organizations, you’ll often find specialized IAM roles like the ones
 - IAM Specialist
 - IAM Engineer
 
-
 ---
 
-### 🔧 Identity and Access Management (IAM) Developer
+### Identity and Access Management (IAM) Developer
 
 **Responsibilities:**
 
@@ -124,7 +118,7 @@ In larger organizations, you’ll often find specialized IAM roles like the ones
 **Ideal Background:**
 
 - **Education:** Bachelor's degree in Computer Science, Engineering, or a related field.
-- **Experience:** Will vary; typically3+ years of experience in IAM development or a related role, with hands-on experience in designing and implementing IAM solutions.
+- **Experience:** Will vary; typically 3+ years of experience in IAM development or a related role, with hands-on experience in designing and implementing IAM solutions.
 - **Technical Skills:** Proficiency in programming and scripting languages such as Python, PowerShell, JavaScript, or Java; experience with IAM tools and platforms; familiarity with authentication and authorization protocols (e.g., OAuth 2.0, OIDC, SAML).
 - **Security Knowledge:** Understanding of security principles and practices, including access control models, encryption, and compliance standards.
 - **Communication:** Strong communication skills to effectively collaborate with technical and non-technical stakeholders.
@@ -140,7 +134,7 @@ In larger organizations, you’ll often find specialized IAM roles like the ones
 
 ---
 
-### 🔒 Identity and Access Management (IAM) Security Specialist
+### Identity and Access Management (IAM) Security Specialist
 
 **Responsibilities:**
 
@@ -155,7 +149,7 @@ In larger organizations, you’ll often find specialized IAM roles like the ones
 **Ideal Background:**
 
 - **Education:** Bachelor's degree in Computer Science, Information Technology, Cybersecurity, or a related field.
-- **Experience:** Will vary; typically3+ years in IAM or a similar security role, with hands-on experience in implementing and managing IAM solutions.
+- **Experience:** Will vary; typically 3+ years in IAM or a similar security role, with hands-on experience in implementing and managing IAM solutions.
 - **Technical Skills:** Proficiency with IAM tools (e.g., Active Directory, LDAP, SAML, OAuth), and understanding of security protocols and frameworks.
 - **Regulatory Knowledge:** Familiarity with regulatory requirements such as GDPR, HIPAA, SOX, and ISO 27001.
 - **Analytical Skills:** Strong analytical and problem-solving abilities, with attention to detail.
@@ -175,7 +169,7 @@ In larger organizations, you’ll often find specialized IAM roles like the ones
 
 ---
 
-### 🧱 Identity and Access Management (IAM) Architect
+### Identity and Access Management (IAM) Architect
 
 **Responsibilities:**
 
@@ -191,7 +185,7 @@ In larger organizations, you’ll often find specialized IAM roles like the ones
 
 - **Education:** Bachelor's or Master's degree in Computer Science, Cybersecurity, Information Technology, or a related field.
 - **Experience:** Extensive experience in IAM architecture, including the design and implementation of complex IAM solutions.
-- **Technical Proficiency:** Deep understanding of IAM protocols (e.g., SAML, OAuth, OpenID Connect), directory services (e.g., Active Directory, LDAP), and IAM tools (Sailpoint, Okta, Entra ID, Saviynt).
+- **Technical Proficiency:** Deep understanding of IAM protocols (e.g., SAML, OAuth, OpenID Connect), directory services (e.g., Active Directory, LDAP), and IAM tools (SailPoint, Okta, Entra ID, Saviynt).
 - **Strategic Thinking:** Ability to align IAM strategies with business objectives and adapt to evolving technological landscapes.
 - **Communication Skills:** Strong verbal and written communication skills to effectively convey complex IAM concepts to diverse audiences.
 - **Certifications (Optional):** Certifications such as Certified Information Systems Security Professional (CISSP), Certified Identity and Access Manager (CIAM), or similar credentials.
@@ -221,7 +215,7 @@ In the sections below, I'll cover potential routes into IAM and how your existin
 
 ---
 
-### 🛠️ IT Support & Helpdesk
+### IT Support & Helpdesk
 
 **Starting Roles:**
 
@@ -240,7 +234,7 @@ In the sections below, I'll cover potential routes into IAM and how your existin
 
 ---
 
-### 🖥️ Systems & Infrastructure
+### Systems & Infrastructure
 
 **Starting Roles:**
 
@@ -257,10 +251,9 @@ In the sections below, I'll cover potential routes into IAM and how your existin
 - Understanding of network protocols and security
 - Experience with server and infrastructure management
 
-
 ---
 
-### ☁️ Cloud & DevOps
+### Cloud & DevOps
 
 **Starting Roles:**
 
@@ -279,7 +272,7 @@ In the sections below, I'll cover potential routes into IAM and how your existin
 
 ---
 
-### 👨‍💻 Software Development
+### Software Development
 
 **Starting Roles:**
 
@@ -298,7 +291,7 @@ In the sections below, I'll cover potential routes into IAM and how your existin
 
 ---
 
-### 🔐 Cybersecurity
+### Cybersecurity
 
 **Starting Roles:**
 
@@ -317,7 +310,7 @@ In the sections below, I'll cover potential routes into IAM and how your existin
 
 ---
 
-### 🧩 Cross-Functional Transitions
+### Cross-Functional Transitions
 
 IAM roles often require collaboration across various IT domains. Professionals may find themselves transitioning into IAM from roles that overlap multiple areas:
 
@@ -329,6 +322,6 @@ IAM roles often require collaboration across various IT domains. Professionals m
 
 By understanding these pathways, professionals can identify how their current roles and skills align with opportunities in IAM and plan their career development accordingly.
 
-## 🧭 Conclusion
+## Conclusion
 
 Identity and Access Management (IAM) isn't confined to a single career trajectory. Whether you're just starting out or considering a specialization, there are multiple avenues to explore. From roles in IT support and systems administration to positions in cloud computing, software development, and cybersecurity, IAM offers diverse opportunities. Each individual's journey is unique, so it's essential to assess your interests and skills to determine the path that aligns best with your career goals.

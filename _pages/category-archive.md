@@ -1,6 +1,8 @@
 ---
 title: "Posts by Category"
-layout: categories
 permalink: /categories/
-author_profile: true
+layout: posts
+nav: /posts/
+canonical: /posts/
+sitemap: false
 ---

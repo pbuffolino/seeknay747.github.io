@@ -1,28 +1,14 @@
 ---
 permalink: /about/
 title: "About"
+layout: about
+description: "Pat (seeknay) is a Director of Identity and Collaboration with 14+ years in IT. Work, side projects and life outside work."
 ---
 
-# About Me
+I'm Pat (seeknay). I lead identity and collaboration for a complex organization, with a focus on system design and architecture.
 
-Hello! I'm Pat (seeknay), a passionate Information Technology professional with a keen focus on Identity. 
+My work covers four things: the architecture and design of workforce identity systems, identity security policy and practice, identity governance and administration, and the tooling, rollout and adoption of AI, along with the automation that ties them together.
 
-I've been in the Information Technology space for 14+ years professionally.  I enjoy working on platforms such as Microsoft 365 (Entra, Exchange Online, Defender) as well as Active Directory and Okta.  While i've never been developer, I actually really enjoy writing PowerShell.
+I have worked in IT professionally for 14+ years, across platforms such as Microsoft 365, Entra, Active Directory and Okta. I have never been a developer, but I really enjoy writing PowerShell. I want to have a positive impact and keep learning new technologies.
 
-My current professional role affords me the ability to architect and design solutions that are modern and secure.  I thrive to have a positive impact and continually learn new technologies.
-
-## Purpose for the Blog
-
-This blog serves as a platform to showcase my ongoing interests, share insights, and document my learning journey in the ever-evolving tech landscape.
-
-## Personal Interests
-
-Some of my personal hobbies outside of work:
-
-- **Posting on TikTok**: I started a small channel for fun posting Career/TechTok content and it's been a great public speaking exercise.  Plus, i've met some great creators along the way and learned a lot in the process!
-- **Playing PC Games**: My current go-to games are HellDivers 2 and Diablo 4 (when I can get time to play).
-- **Brewing Coffee/Espresso**: A few years back, I picked up the hobby of pour-over Coffee and Espresso brewing.
-- **Watching Star Trek**: I'm a huge Star Trek fan. [TNG > Voyager > DS9 > Picard > TOS > Discovery]
-
-Thanks for stopping by!
----
+This site is where I show what I'm interested in, share what I have learned and document my learning as tech keeps changing. Thanks for stopping by!

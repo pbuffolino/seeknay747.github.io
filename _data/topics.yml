@@ -1,0 +1,19 @@
+# Topic lanes for posts. A post joins a lane with `topics: [careers, identity]`
+# in its front matter. Add a lane here and it appears in the home-page list and
+# the posts filter with no other change.
+- id: careers
+  label: Careers
+  icon: user-tie
+  blurb: Getting into identity work, and the job market.
+- id: identity
+  label: Identity
+  icon: fingerprint
+  blurb: Active Directory hardening and security in layers.
+- id: ai
+  label: AI
+  icon: robot
+  blurb: Building with AI and adopting it with care.
+- id: else
+  label: Everything else
+  icon: layer-group
+  blurb: PowerShell, home automation, a tabletop game for executives.

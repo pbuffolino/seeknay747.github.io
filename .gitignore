@@ -1,3 +1,7 @@
+# Drafts and local-only skills stay on this machine
+_drafts/
+.claude/skills/write-post/
+
 # Jekyll build output & caches
 _site/
 .sass-cache/

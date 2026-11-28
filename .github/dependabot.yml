@@ -1,6 +1,8 @@
 version: 2
 updates:
-  # Ruby gems (github-pages, jekyll plugins, html-proofer)
+  # Ruby gems (html-proofer and friends). github-pages is pinned to the version GitHub
+  # Pages itself runs (https://pages.github.com/versions); the checks workflow warns when
+  # that moves, so Dependabot does not propose it early.
   - package-ecosystem: "bundler"
     directory: "/"
     schedule:
@@ -11,16 +13,16 @@ updates:
       - "dependencies"
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "github-pages"
 
-  # GitHub Actions used in workflows
+  # The two pinned Actions in .github/workflows/checks.yml
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 5
+      interval: "monthly"
+    open-pull-requests-limit: 2
     labels:
       - "dependencies"
-      - "github-actions"
     commit-message:
       prefix: "chore(ci)"
