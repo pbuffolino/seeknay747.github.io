@@ -404,7 +404,6 @@ a.row:focus-visible, .post:focus-visible, .link:focus-visible { outline-offset: 
 }
 .reach__total p:first-of-type > span { display: block; margin-top: var(--s-2); font-size: var(--fs-lead); font-weight: 600; }
 .reach__as { margin-top: var(--s-1); color: var(--navy-2); }
-.reach__as a { color: inherit; }
 .reach__nets { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); list-style: none; margin: 0; padding: 0; }
 .reach__nets a {
   display: flex;
