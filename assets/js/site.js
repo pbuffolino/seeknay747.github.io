@@ -136,7 +136,8 @@
     });
     reach.querySelector('[data-reach-n]').textContent = n;
     var when = new Date(data.updatedAt);
-    if (!isNaN(when)) reach.querySelector('[data-reach-date]').textContent = ', updated ' + when.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+    var as = reach.querySelector('[data-reach-date]');
+    if (!isNaN(when)) { as.textContent = 'Counted ' + when.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '.'; as.hidden = false; }
     reach.hidden = false;
     // Count up once, unless the visitor asked for reduced motion.
     var start = performance.now(), tick = function (now) {
