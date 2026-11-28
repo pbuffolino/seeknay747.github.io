@@ -4,6 +4,7 @@
 - label: LinkedIn
   note: Professional profile
   icon: linkedin
+  metric: linkedin   # shown in the strip once the count file carries LinkedIn
   url: https://www.linkedin.com/in/pasqualebuffolino/
 - label: TikTok
   note: "@seeknay747"
