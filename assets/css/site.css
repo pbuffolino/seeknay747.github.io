@@ -445,6 +445,55 @@ a.row:focus-visible, .post:focus-visible, .link:focus-visible { outline-offset: 
 .base a:hover { color: var(--on-dark); text-decoration: underline; }
 .base a[aria-current] { color: var(--on-dark); font-weight: 700; }
 
+.base button {
+  min-height: var(--tap);
+  padding-inline: 0.875rem;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.base button:hover { color: var(--on-dark); text-decoration: underline; }
+
+/* Cookie choice: a bar pinned to the bottom until the visitor picks */
+.consent {
+  position: fixed;
+  inset: auto var(--s-4) var(--s-4) var(--s-4);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: var(--s-4) var(--s-5);
+  color: var(--on-dark);
+  background: var(--deep);
+  border: 1px solid var(--line-dark);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.28);
+}
+.consent[hidden] { display: none; }
+.consent p { flex: 1 1 18rem; font-size: var(--fs-small); }
+.consent__actions { display: flex; gap: var(--s-2); }
+.consent button {
+  min-height: var(--tap);
+  padding-inline: var(--s-5);
+  font: inherit;
+  font-weight: 700;
+  color: var(--deep);
+  background: var(--on-dark);
+  border: 2px solid var(--on-dark);
+  cursor: pointer;
+}
+.consent button:hover { background: var(--sky); border-color: var(--sky); }
+@media (max-width: 40rem) {
+  .consent { inset-inline: 0; bottom: 0; border-inline: 0; border-bottom: 0; }
+  .consent__actions { flex: 1; }
+  .consent button { flex: 1; }
+}
+
 /* 9. Listing (posts.html) --------------------------------------------- */
 /* The filter is five radio buttons and sibling selectors. No script needed. */
 

@@ -58,6 +58,17 @@
 })();
 </script>
 {%- if jekyll.environment == "production" and site.analytics.google.tracking_id %}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>
-<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '{{ site.analytics.google.tracking_id }}');</script>
+{%- comment -%}Google Analytics loads only after the visitor accepts (see consent.html and site.js).{%- endcomment %}
+<script>(function () {
+  var id = '{{ site.analytics.google.tracking_id }}';
+  window.analyticsId = id;
+  window.loadAnalytics = function () {
+    window['ga-disable-' + id] = false;
+    if (!window.dataLayer) { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s); }
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', id);
+  };
+  try { if (localStorage.getItem('analytics_consent') === 'granted') window.loadAnalytics(); } catch (e) {}
+})();</script>
 {%- endif %}

@@ -88,6 +88,32 @@
   }
   show(root.dataset.side || 'both');
 
+  // Cookie choice: analytics loads only after "Accept" (head.html defines loadAnalytics
+  // in production). The choice is kept in this browser and can be changed from the footer.
+  var banner = document.querySelector('[data-consent]'), reopen = document.querySelector('[data-consent-open]');
+  if (banner && reopen) {
+    var saved = null; try { saved = localStorage.getItem('analytics_consent'); } catch (e) {}
+    banner.hidden = saved === 'granted' || saved === 'denied';
+    reopen.hidden = false;
+    reopen.addEventListener('click', function () { banner.hidden = false; banner.querySelector('button').focus(); });
+    banner.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-consent-set]'); if (!b) return;
+      var value = b.dataset.consentSet;
+      try { localStorage.setItem('analytics_consent', value); } catch (err) {}
+      banner.hidden = true;
+      if (value === 'granted') { if (window.loadAnalytics) window.loadAnalytics(); return; }
+      // Declined: stop any running tag and remove its cookies from this host and its parents.
+      if (window.analyticsId) window['ga-disable-' + window.analyticsId] = true;
+      window.gtag = undefined;
+      var host = location.hostname.split('.');
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.trim().split('=')[0]; if (!/^_ga(_|$)/.test(name)) return;
+        document.cookie = name + '=; Max-Age=0; path=/';
+        for (var i = 0; i < host.length - 1; i++) document.cookie = name + '=; Max-Age=0; path=/; domain=' + host.slice(i).join('.');
+      });
+    });
+  }
+
   // Looping videos: visitors who ask for reduced motion get controls instead of autoplay.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('video[data-loop]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
