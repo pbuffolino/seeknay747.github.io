@@ -84,11 +84,11 @@
   band: sky
   side: personal
   items:
-    - name: Writing PowerShell.
-      about_name: Writing PowerShell
-      detail: I have never been a developer, but I really enjoy writing PowerShell.
-      text: Never been a developer, still love it.
-      icon: terminal
+    - name: Agentic development.
+      about_name: Agentic development
+      detail: Building with AI coding agents. I stay tool-agnostic and use whichever one fits the job.
+      text: Tool-agnostic. Whichever agent fits the job.
+      icon: robot
     - name: Pour-over coffee
       about_name: Brewing coffee and espresso
       text: and espresso.

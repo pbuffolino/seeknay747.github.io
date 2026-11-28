@@ -15,6 +15,7 @@
     <nav aria-label="Footer">
       {% include nav-links.html %}
       <a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %}RSS feed</a>
+      {% if site.analytics.google.tracking_id %}<button type="button" data-consent-open hidden>Cookie settings</button>{% endif %}
     </nav>
   </div>
 </footer>

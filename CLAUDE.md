@@ -17,6 +17,7 @@ This repo is public; everything committed is world-readable forever (git history
 - **Never commit secrets, API keys, tokens, or private credentials.**
 - **Never commit private PII** (personal email, home address, phone, employer-confidential info). The `email:` field in `_config.yml` is intentionally blank — keep it that way.
 - The Google Analytics ID (`G-C9JSC7H6WW`) is public by design — that's expected for client-side GA.
+- Google Analytics loads only after a visitor accepts the cookie choice (`_includes/consent.html`, `site.js`); never load it unconditionally.
 - See `ANTIPATTERNS.md` for the full "don't do this" list. See `.github/SECURITY.md` for vuln reporting.
 
 ## Local development
