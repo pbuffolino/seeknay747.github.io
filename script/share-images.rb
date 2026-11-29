@@ -20,7 +20,11 @@ CHROME = ENV["CHROME"] || "/Applications/Google Chrome.app/Contents/MacOS/Google
 abort "Chrome not found at #{CHROME}. Set CHROME to a Chromium binary." unless File.executable?(CHROME)
 
 labels = YAML.load_file(File.join(ROOT, "_data/topics.yml")).map { |t| [t["id"], t["label"]] }.to_h
-cards = { "default" => { "title" => "Pat / seeknay", "kicker" => "Identity, careers, AI and everything else" } }
+me = YAML.load_file(File.join(ROOT, "_data/profile.yml"))
+sides = [["name", "photo", "pat"], ["handle", "avatar", "seeknay"]].map do |name, picture, view|
+  { "name" => me[name], "picture" => me[picture], "role" => me["views"][view]["role"] }
+end
+cards = { "default" => { "sides" => sides, "kicker" => "Identity, careers, AI and everything else" } }
 Dir.glob(File.join(ROOT, "_posts/*.{md,markdown}")).sort.each do |path|
   front = File.read(path).split(/^---\s*$/, 3)[1]
   abort "#{File.basename(path)}: no front matter" if front.nil?

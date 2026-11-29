@@ -17,17 +17,39 @@
   .who span { font-weight: 400; opacity: .85; }
   .who img { width: 70px; height: 70px; border-radius: 14px; display: block; }
   .kick { background: #c0e4f4; color: #13283b; font-weight: 600; padding-left: 48px; }
+  /* The site card: one half per side. */
+  .split main { display: none; }
+  .split .who { font-size: 30px; }
+  .sides { display: none; grid-template-columns: 1fr 1fr; min-height: 0; }
+  .split .sides { display: grid; }
+  .sides div { display: flex; flex-direction: column; justify-content: center; padding: 0 72px; }
+  .sides div:first-child { background: #f8fbfd; color: #13283b; }
+  .sides img { width: 168px; height: 168px; border-radius: 28px; margin-bottom: 30px; }
+  .sides b { font-size: 104px; line-height: 1; font-weight: 800; letter-spacing: -0.035em; }
+  .sides p { font-size: 31px; line-height: 1.25; font-weight: 500; margin-top: 20px; color: #3a5468; text-wrap: balance; }
+  .sides div + div p { color: #b4cfdd; }
 </style>
 <body>
 <main><p class="site">seeknay.com</p><h1 id="t"></h1></main>
+<section class="sides" id="s"></section>
 <footer>
-  <div class="who"><img src="../assets/images/pat-avatar-304.jpg" alt="">Pat <span>/ seeknay</span></div>
+  <div class="who" id="w"><img src="../assets/images/pat-avatar-304.jpg" alt="">Pat <span>/ seeknay</span></div>
   <div class="kick" id="k"></div>
 </footer>
 <script>
   var d = JSON.parse(decodeURIComponent(location.hash.slice(1) || '%7B%7D')), t = document.getElementById('t'), box = t.parentNode;
   t.textContent = d.title || 'Pat / seeknay';
   document.getElementById('k').textContent = d.kicker || '';
+  // The site card: a picture, name and role line for each side, in place of a title.
+  if (d.sides) {
+    document.body.className = 'split';
+    d.sides.forEach(function (side) {
+      var div = document.createElement('div'), img = document.createElement('img'), b = document.createElement('b'), p = document.createElement('p');
+      img.src = '..' + side.picture; img.alt = ''; b.textContent = side.name; p.textContent = side.role;
+      div.append(img, b, p); document.getElementById('s').appendChild(div);
+    });
+    document.getElementById('w').textContent = 'seeknay.com';
+  }
   // Shrink the title until it fits its space.
   for (var size = 92; size > 44 && box.scrollHeight > box.clientHeight; size -= 4) t.style.fontSize = size + 'px';
 </script>
