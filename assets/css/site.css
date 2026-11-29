@@ -738,6 +738,10 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+/* Links within a page, such as the contents list, glide to their target */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 @media (min-width: 60.0625rem) and (max-width: 72rem) {
   .links { grid-template-columns: 1fr; }
