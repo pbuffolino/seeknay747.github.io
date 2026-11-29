@@ -9,31 +9,25 @@ require "date"
 
 REQUIRED = %w[title date categories tags excerpt].freeze
 POSTS_DIR = File.expand_path("../_posts", __dir__)
-# Tagging: which side of the site a post shows on, and its topic lanes.
-SIDES = %w[work personal both].freeze
+# Tagging: a post's topic lanes.
 TOPICS = YAML.safe_load(File.read(File.expand_path("../_data/topics.yml", __dir__))).map { |t| t["id"] }.freeze
 
 errors = []
 
-# Data files: lists and links are placed with the same tag, plus the single-view forms.
-DATA_SIDES = (SIDES + %w[work-only personal-only combined-only]).freeze
-check_sides = lambda do |node, file|
+# Data files: every url must be safe.
+check_data = lambda do |node, file|
   case node
-  when Array then node.each { |n| check_sides.call(n, file) }
+  when Array then node.each { |n| check_data.call(n, file) }
   when Hash
-    side = node["side"]
-    unless side.nil? || DATA_SIDES.include?(side)
-      errors << "#{file}: side must be one of #{DATA_SIDES.join(', ')} (got '#{side}')"
-    end
     url = node["url"]
     unless url.nil? || url.to_s =~ %r{\A(https://|/)[^\s"'<>]*\z}
       errors << "#{file}: url must be an https:// address or a site path (got '#{url}')"
     end
-    node.each_value { |v| check_sides.call(v, file) }
+    node.each_value { |v| check_data.call(v, file) }
   end
 end
 %w[now.yml links.yml].each do |file|
-  check_sides.call(YAML.safe_load(File.read(File.expand_path("../_data/#{file}", __dir__))), "_data/#{file}")
+  check_data.call(YAML.safe_load(File.read(File.expand_path("../_data/#{file}", __dir__))), "_data/#{file}")
 end
 
 Dir.glob(File.join(POSTS_DIR, "*.{md,markdown}")).sort.each do |path|
@@ -60,10 +54,6 @@ Dir.glob(File.join(POSTS_DIR, "*.{md,markdown}")).sort.each do |path|
     next
   end
 
-  side = data["side"]
-  unless side.nil? || SIDES.include?(side)
-    errors << "#{name}: side must be one of #{SIDES.join(', ')} (got '#{side}')"
-  end
   topics = data["topics"]
   unless topics.nil?
     if !topics.is_a?(Array)

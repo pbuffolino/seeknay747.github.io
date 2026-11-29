@@ -21,8 +21,8 @@ abort "Chrome not found at #{CHROME}. Set CHROME to a Chromium binary." unless F
 
 labels = YAML.load_file(File.join(ROOT, "_data/topics.yml")).map { |t| [t["id"], t["label"]] }.to_h
 me = YAML.load_file(File.join(ROOT, "_data/profile.yml"))
-sides = [["name", "photo", "pat"], ["handle", "avatar", "seeknay"]].map do |name, picture, view|
-  { "name" => me[name], "picture" => me[picture], "role" => me["views"][view]["role"] }
+sides = [%w[name photo role], %w[handle avatar after_hours]].map do |name, picture, role|
+  { "name" => me[name], "picture" => me[picture], "role" => me[role] }
 end
 cards = { "default" => { "sides" => sides, "kicker" => "Identity, careers, AI and everything else" } }
 Dir.glob(File.join(ROOT, "_posts/*.{md,markdown}")).sort.each do |path|

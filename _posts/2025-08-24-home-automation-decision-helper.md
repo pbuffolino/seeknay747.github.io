@@ -12,16 +12,13 @@ tags:
   - n8n
 excerpt: "A friendly, patient assistant that helps nontechnical homeowners plan and build reliable automations with clear tradeoffs, validation, and safety."
 last_modified_at: 2025-08-24T22:00:00-04:00
-side: personal
 topics: [ai, else]
 ---
 
 **Home Automation Decision Assistant** helps nontechnical homeowners go from idea to working automation with minimal guesswork. It inventories what you have, proposes multiple approaches, explains tradeoffs in plain language, and gives step-by-step instructions with validation and rollback. (link to try at the bottom of this post)
 
-> 🎯 **Goal:** Deliver the *simplest reliable plan* that matches your priorities, with safety and privacy by default.
+> **Goal:** Deliver the *simplest reliable plan* that matches your priorities, with safety and privacy by default.
 {: .notice--info}
-
----
 
 ## Why I Built It
 
@@ -29,18 +26,14 @@ Jen Hamilton posted a great TikTok asking for the most life-changing home automa
 
 The comments told two stories: lots of creative ways to build it, and lots of people unsure where to start. There is no single answer that fits every home network, platform, and appliance. I built this Custom GPT to meet people where they are: ask about goals and gear, compare a few safe paths, and provide clear steps with simple validation and rollback. I also wanted to make sure nontechnical folks feel encouraged, not discouraged, to try.
 
-> ✅ Friendly tone without fluff. Plain terms, small decisions at a time, and protective guardrails.
+> Friendly tone without fluff. Plain terms, small decisions at a time, and protective guardrails.
 {: .notice--success}
-
----
 
 ## Role and Audience
 
 - **Who it’s for:** Nontechnical homeowners who want dependable results without deep configuration.
 - **Tone:** Friendly, patient, concise. Necessary terms are defined in one short line.
 - **Encouragement:** Reassures, offers alternatives, and avoids dead ends.
-
----
 
 ## Must Ask First (then it waits for your answers)
 
@@ -53,8 +46,6 @@ The comments told two stories: lots of creative ways to build it, and lots of pe
 
 > Optional follow-ups if they change the design: **reliability/uptime needs** and **skill comfort** *(app-only, light config, or OK with Docker/YAML)*.
 {: .notice--info}
-
----
 
 ## Working Method
 
@@ -75,8 +66,6 @@ The comments told two stories: lots of creative ways to build it, and lots of pe
 > Safety: No high-voltage or gas/plumbing instructions. For mains power, it defers to a licensed pro. No secrets requested; if keys are needed, it shows how to create and store them safely.
 {: .notice--warning}
 
----
-
 ## What You Get In Every Plan
 
 - **Executive summary** with a one-sentence problem statement and a top recommendation.
@@ -84,8 +73,6 @@ The comments told two stories: lots of creative ways to build it, and lots of pe
 - **Step-by-step build** with validations and rollbacks.
 - **Mermaid flowchart** plus a text-only fallback for accessibility.
 - **Expansion ideas** and a **References** section with sources used.
-
----
 
 ## Example Scenario
 
@@ -97,25 +84,19 @@ The comments told two stories: lots of creative ways to build it, and lots of pe
 - **Scoring:** Sorted by your choice of *easy setup*, *low cost*, or *fast results*.
 - **Output:** Step-by-step with validations. If a device isn’t compatible, it shows a safe fallback.
 
----
-
 ## Privacy and Reliability
 
 - Prefers **local control** when feasible. If cloud is used, it explains what data flows to the cloud and how to limit it.
 - Adds **retries, timeouts, and health checks** where appropriate.
 - Labels any unverified assumptions and shows how to verify them.
 
----
-
 ## Flowchart (template the assistant includes in plans)
 
 [![Home automation template flowchart: Router or Mesh and Wi-Fi in Home Network plus User phone app connecting to Home Assistant or Platform, then to Sensor or Smart Plug and Device or Scene](/assets/images/ha-flowchart.png)](/assets/images/ha-flowchart.png)
 
----
-
 ## Try It in ChatGPT
 
-👉 [Launch **Home Automation Decision Assistant** in ChatGPT](https://chatgpt.com/g/g-68a93b756c9881919fd340a111203f5b-home-automation-decision-assistant)
+[Launch **Home Automation Decision Assistant** in ChatGPT](https://chatgpt.com/g/g-68a93b756c9881919fd340a111203f5b-home-automation-decision-assistant)
 
-> 💬 Share your outcome and pick any two priorities (easy setup, low cost, fast results). The assistant inventories your gear, verifies compatibility, scores 2–4 options, and returns a step-by-step plan with a flowchart, validation checks, and simple rollback notes.
+> Share your outcome and pick any two priorities (easy setup, low cost, fast results). The assistant inventories your gear, verifies compatibility, scores 2–4 options, and returns a step-by-step plan with a flowchart, validation checks, and simple rollback notes.
 {: .notice--info}

@@ -42,15 +42,13 @@ plugins:
   - jekyll-feed
   - jemoji
 
-# Defaults. `side` decides which side of the site a post shows on
-# (work, personal or both); `topics` are ids from _data/topics.yml.
+# Defaults. `topics` are ids from _data/topics.yml.
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
-      side: both
   - scope:
       path: ""
       type: pages

@@ -2,54 +2,11 @@
 layout: default
 ---
 {% include who.html %}
-{% include reach.html %}
-{%- assign sections = site.data.now -%}
-<div class="wrap now">
-  {%- assign first_section = sections | first -%}
-  {% include block.html section=first_section %}
-  <div class="now__side">
-    <section class="block" aria-labelledby="h-write">
-      <h2 class="band band--teal" id="h-write">Writing about</h2>
-      <ul class="items">
-        {%- for t in site.data.topics %}
-        {%- assign count = site.posts | where_exp: "post", "post.topics contains t.id" | size %}
-        <li>{% if count > 0 %}<a class="row" href="{{ '/posts/' | relative_url }}#{{ t.id }}">{% include icon.html name=t.icon class="icon--list" %}<span><b>{{ t.label }}.</b> {{ t.blurb }}</span>{% include icon.html name="arrow-right" class="row__out row__out--go" %}</a>{% else %}<div class="row">{% include icon.html name=t.icon class="icon--list" %}<span><b>{{ t.label }}.</b> Nothing published yet.</span></div>{% endif %}</li>
-        {%- endfor %}
-        <li><a class="row" href="{{ '/posts/' | relative_url }}">{% include icon.html name="list" class="icon--list" %}<span><b>All {{ site.posts | size }} posts</b>, newest first.</span>{% include icon.html name="arrow-right" class="row__out row__out--go" %}</a></li>
-      </ul>
-    </section>
-    {% for s in sections offset: 1 %}{% include block.html section=s %}{% endfor %}
-
-    {%- comment -%}Newest post, one per view, so each side leads with a post tagged for it.{%- endcomment -%}
-    {%- assign lead_both = site.posts.first -%}
-    {%- assign lead_pat = site.posts | where_exp: "post", "post.side != 'personal'" | first -%}
-    {%- assign lead_seeknay = site.posts | where_exp: "post", "post.side != 'work'" | first -%}
-    {% include lead.html post=lead_both for="combined-only" %}
-    {% include lead.html post=lead_pat for="work-only" %}
-    {% include lead.html post=lead_seeknay for="personal-only" %}
-  </div>
-</div>
-
-<section class="wrap split" id="posts" aria-labelledby="h-posts">
-  <div class="split__head">
-    <h2 class="h2" id="h-posts">Latest posts</h2>
-    <p class="lede">Newest first.</p>
-    <a class="more" href="{{ '/posts/' | relative_url }}">See all {{ site.posts | size }} posts {% include icon.html name="arrow-right" %}</a>
-  </div>
+<section class="wrap latest" id="posts" aria-labelledby="h-posts">
+  <h2 class="vh" id="h-posts">Latest posts</h2>
+  {% include lead.html post=site.posts.first %}
   <ol class="plist">
-    {%- comment -%}Six newest per view, so neither side comes up short.{%- endcomment -%}
-    {%- assign work_posts = site.posts | where_exp: "post", "post.side != 'personal'" -%}
-    {%- assign personal_posts = site.posts | where_exp: "post", "post.side != 'work'" -%}
-    {% include latest-rows.html posts=site.posts for="combined-only" %}
-    {% include latest-rows.html posts=work_posts for="work-only" %}
-    {% include latest-rows.html posts=personal_posts for="personal-only" %}
+    {% include latest-rows.html posts=site.posts %}
   </ol>
-</section>
-
-<section class="wrap split" aria-labelledby="h-about">
-  <div class="split__head"><h2 class="h2" id="h-about">About {{ site.data.profile.name }}</h2></div>
-  <div class="passage">
-    {{ content }}
-    <a class="more" href="{{ '/about/' | relative_url }}">More about me {% include icon.html name="arrow-right" %}</a>
-  </div>
+  <p class="inset"><a class="more" href="{{ '/posts/' | relative_url }}">All {{ site.posts | size }} posts {% include icon.html name="arrow-right" %}</a></p>
 </section>

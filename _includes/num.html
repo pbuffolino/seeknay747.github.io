@@ -1,3 +1,0 @@
-{%- comment -%}A whole number below one million with a thousands comma. Usage: {% include num.html n=1234 %}{%- endcomment -%}
-{%- assign thousands = include.n | divided_by: 1000 -%}
-{%- if thousands > 0 -%}{{ thousands }},{{ include.n | modulo: 1000 | plus: 1000 | slice: 1, 3 }}{%- else -%}{{ include.n }}{%- endif -%}

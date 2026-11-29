@@ -8,7 +8,6 @@ tags:
   - non-technical
   - personal
 excerpt: "Welcome to my site, where I plan to extend my short-form posts when the content gets more technical or needs more space."
-side: personal
 topics: [else]
 ---
 

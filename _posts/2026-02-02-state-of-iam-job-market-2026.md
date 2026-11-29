@@ -13,7 +13,6 @@ tags:
   - "2026"
 excerpt: "An in-depth analysis of US hiring trends, salary bands, and skill requirements for Identity & Access Management professionals in 2026."
 last_modified_at: 2026-02-02T08:00:00-05:00
-side: work
 topics: [careers, identity]
 ---
 
@@ -67,10 +66,12 @@ If your resume says "Administrator" but you do engineering work, change it. A Re
 
 If you are applying for an "IAM Analyst" role, check the job description. The title is used for two completely different jobs.
 
-**Job A: The Ticket Queue (Operations)**
+#### Job A: The ticket queue (operations)
+
 You will unlock accounts and troubleshoot MFA failures. It pays $55k - $75k. It is effectively specialized Help Desk. Metrics are driven by ticket closure rates and SLAs. It's high-volume, reactive work.
 
-**Job B: The Auditor (Governance)**
+#### Job B: The auditor (governance)
+
 You will run Access Certification campaigns, chase managers for approvals, and gather evidence for SOX/ISO audits. It pays $75k - $90k. The work is cyclical. It is brutal during audit season, but calmer otherwise. This path leads to IAM Manager, IT Risk Manager, or GRC Architect.
 
 Overlooked angle: The Governance track is a back door into cybersecurity for people without a CS background. Candidates from business analysis, library science, or legal studies often outperform here because the job is about process, detail, and documentation, not tinkering with code.

@@ -1,44 +1,19 @@
-// Side switch: Pat / seeknay / both. A side chosen by a click or a ?side= link is
-// kept for the tab's session. A post's own tag only colours that one page.
 (function () {
-  var root = document.documentElement, order = { pat: 0, both: 1, seeknay: 2 }, tidy;
   // Analytics events (Google tag is loaded in production only).
   function track(name, params) { if (window.gtag) window.gtag('event', name, params); }
-  function remember(side) { try { sessionStorage.setItem('side', side); } catch (e) {} }
-  function show(side) {
-    root.dataset.side = side;
-    document.querySelectorAll('.pick').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pick === side)); });
-    if (tidy) tidy();
-  }
-  function choose(side) {
-    show(side);
-    remember(side);
-    var url = new URL(location.href);
-    if (side === 'both') url.searchParams.delete('side'); else url.searchParams.set('side', side);
-    history.replaceState(null, '', url);
-  }
-  var linked = new URLSearchParams(location.search).get('side');
-  if (order[linked] !== undefined) remember(linked);
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-pick]'); if (!b) return;
-    var side = b.dataset.pick === root.dataset.side ? 'both' : b.dataset.pick;
-    root.dataset.dir = order[side] < order[root.dataset.side] ? 'back' : 'fwd';
-    if (document.startViewTransition) document.startViewTransition(function () { choose(side); }); else choose(side);
-    track('side_switch', { side: side });
-  });
 
   // Posts page: /posts/#careers opens with that topic chosen.
   var pick = location.hash && document.getElementById('f-' + location.hash.slice(1));
   if (pick && pick.type === 'radio') pick.checked = true;
 
-  // Posts page: the list is narrowed by the side, the topic and the search at once.
-  // After any of them changes, hide year headings left with no rows and say so when
+  // Posts page: the list is narrowed by the topic and the search at once.
+  // After either changes, hide year headings left with no rows and say so when
   // nothing is left at all.
   var form = document.querySelector('[data-search]');
   if (form) {
     var q = form.querySelector('input'), years = document.querySelectorAll('.year'), rows = document.querySelectorAll('.year li');
     var none = document.querySelector('.empty--none'), index, loading;
-    tidy = function () {
+    var tidy = function () {
       var shown = 0;
       years.forEach(function (y) {
         y.hidden = false;
@@ -86,7 +61,6 @@
     var asked = new URLSearchParams(location.search).get('q');
     if (asked) { q.value = asked; search(); }
   }
-  show(root.dataset.side || 'both');
 
   // Cookie choice: analytics loads only after "Accept" (head.html defines loadAnalytics
   // in production). The choice is kept in this browser and can be changed from the footer.
@@ -120,44 +94,6 @@
       act(b.dataset.consentSet);
       if (fromFooter) reopen.focus();
     });
-  }
-  // Home page: follower counts. The page carries the last-known numbers; they count up
-  // once, and the links page's live file replaces them when it answers in time.
-  var reach = document.querySelector('[data-reach]');
-  if (reach) {
-    var cells = [].slice.call(reach.querySelectorAll('[data-count]')), sum = reach.querySelector('[data-reach-total]');
-    var fmt = new Intl.NumberFormat('en-US'), started = performance.now(), settled;
-    var paint = function (share) {
-      var total = 0;
-      cells.forEach(function (el) { total += +el.dataset.value; el.textContent = fmt.format(Math.round(el.dataset.value * share)); });
-      sum.textContent = fmt.format(Math.round(total * share));
-    };
-    var tick = function (now) {
-      var t = Math.min(1, (now - started) / 1100);
-      paint(1 - Math.pow(1 - t, 4));
-      if (t < 1) requestAnimationFrame(tick); else settled = true;
-    };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) settled = true; else requestAnimationFrame(tick);
-    if (window.AbortController) {
-      var cut = new AbortController(), giveUp = setTimeout(function () { cut.abort(); }, 3000);
-      fetch(reach.dataset.reach, { credentials: 'omit', signal: cut.signal }).then(function (r) {
-        if (!r.ok) throw new Error('unavailable');
-        return r.json();
-      }).then(function (data) {
-        clearTimeout(giveUp);
-        var stamp = reach.querySelector('[data-reach-date]'), when = new Date(typeof data.updatedAt === 'string' ? data.updatedAt : NaN);
-        if (isNaN(when)) return;
-        cells.forEach(function (el) {
-          var c = data[el.dataset.count] && data[el.dataset.count].count;
-          if (Number.isSafeInteger(c) && c >= 0) el.dataset.value = c;
-        });
-        if (when > new Date(stamp.dateTime)) {
-          stamp.dateTime = when.toISOString().slice(0, 10);
-          stamp.textContent = when.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
-        }
-        if (settled) paint(1);
-      }).catch(function () {});
-    }
   }
 
   // Looping videos: visitors who ask for reduced motion get controls instead of autoplay.

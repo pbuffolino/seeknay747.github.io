@@ -9,7 +9,6 @@ tags:
   - personal
   - tiktok
 excerpt: "Insights and final profile metrics from my TechTok journey ahead of the January 19, 2025 TikTok ban."
-side: personal
 topics: [else]
 ---
 
@@ -28,24 +27,31 @@ My objectives as a creator were:
 
 Before I share some fun metrics; please know that I was quite literally "winging it" and honestly that's what made this fun. YouTube and IG feel very polished and often have decent production value. As I consider increasing my presence on these platforms, I feel the need to produce more refined content. While becoming an influencer isn't my goal, reaching like-minded individuals is essential for rebuilding a sense of community.
 
-Here are some fun metrics I screenshot before the service went down:
+## The numbers
 
-> Tip: Click the image to expand!
+Here are some fun metrics I screenshot before the service went down. Click an image to expand it.
 
-Profile Stats:
+### Profile stats
+
 [![TikTok profile stats screenshot](/assets/images/tt-profile-stats.png)](/assets/images/tt-profile-stats.png)
 
-Follower Stats:
+### Follower stats
+
 [![TikTok follower stats screenshot](/assets/images/tt-followers.png)](/assets/images/tt-followers.png)
 
-Viewer Stats:
+### Viewer stats
+
 [![TikTok viewer stats screenshot](/assets/images/tt-viewers.png)](/assets/images/tt-viewers.png)
 
-My Most Popular Videos:
+### My most popular videos
+
 [![TikTok most popular videos screenshot](/assets/images/tt-popularvideos.png)](/assets/images/tt-popularvideos.png)
 
-Stats on my most popular video:
+### Stats on my most popular video
+
 [![Stats for my most popular TikTok video](/assets/images/my-most-popular-video.png)](/assets/images/my-most-popular-video.png)
+
+## What comes next
 
 I hope to continue the connections I've made along the way on any platform that will have us. It's critically important to have a group in your industry or field where you can bounce questions off of each other, discuss challenges, and sometimes just vent. Having a support network is invaluable in both personal and professional growth.
 

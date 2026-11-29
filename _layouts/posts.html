@@ -1,14 +1,11 @@
 ---
 layout: default
 ---
-{%- assign bands = "navy,teal,sky" | split: "," -%}
 <div class="wrap inset who who--plain">
   <div>
     <h1 class="who__name">Posts</h1>
     <p class="who__role">Identity, careers and whatever else I have been thinking about.</p>
-    <p class="who__fact">Newest first. Pick a topic to narrow the list.</p>
   </div>
-  <p class="who__date">So far <b>{{ site.posts | size }} posts</b></p>
 </div>
 
 <div class="wrap listing">
@@ -39,20 +36,17 @@ layout: default
     <input id="q" type="search" placeholder="Search posts" autocomplete="off" spellcheck="false">
   </form>
 
-  <p class="viewnote"><span data-for="work-only">Showing the Pat side: work posts only.</span><span data-for="personal-only">Showing the seeknay side: after-hours posts only.</span> <button class="reset" type="button" data-pick="both">Show both sides</button></p>
-
   <div class="years">
     {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
     {%- for year in years %}
     {%- assign has = "" -%}
     {%- for post in year.items %}{% include post-topics.html post=post %}{% for id in ids %}{% assign has = has | append: " has-" | append: id %}{% endfor %}{% endfor %}
-    {%- assign b = forloop.index0 | modulo: 3 %}
     <section class="year{{ has }}" aria-labelledby="y-{{ year.name }}">
-      <h2 class="band band--{{ bands[b] }}" id="y-{{ year.name }}">{{ year.name }}</h2>
+      <h2 class="band" id="y-{{ year.name }}">{{ year.name }}</h2>
       <ol class="plist">
         {%- for post in year.items %}
         {%- include post-topics.html post=post %}
-        <li class="{% for id in ids %}is-{{ id }} {% endfor %}" data-u="{{ post.url | relative_url }}"{% include for.html side=post.side %}><a class="post post--full" href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d" }}</time><span class="title">{{ post.title | escape }}<span class="sum">{{ post.excerpt | strip_html | strip | truncate: 180 }}</span></span><span class="lane">{{ lane_labels }}</span><span class="mins">{% include read-time.html post=post %}</span></a></li>
+        <li class="{% for id in ids %}is-{{ id }} {% endfor %}" data-u="{{ post.url | relative_url }}"><a class="post post--full" href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d" }}</time><span class="title">{{ post.title | escape }}<span class="sum">{{ post.excerpt | strip_html | strip | truncate: 180 }}</span></span><span class="lane">{{ lane_labels }}</span><span class="mins">{% include read-time.html post=post %}</span></a></li>
         {%- endfor %}
       </ol>
     </section>
@@ -62,6 +56,6 @@ layout: default
   {{ empties }}
   <div class="empty empty--none" role="status" hidden>
     <h2>No posts match.</h2>
-    <p>Try another topic, fewer search words, or show both sides.</p>
+    <p>Try another topic or fewer search words.</p>
   </div>
 </div>

@@ -14,7 +14,6 @@ Create a new post in `_posts/` that matches this site's conventions.
    - **Categories** (1–2) — prefer existing taxonomy: `identity`, `career-development`, `security`, `digital-safety`, `powershell`, `scripting`, `automation`, `tech`, `cybersecurity`, `blog`, `podcasts`. Lowercase-hyphenated.
    - **Tags** (2–6) — lowercase-hyphenated.
    - **Excerpt** (one sentence) — used in listings and social previews. Offer to draft one from the title.
-   - **Side** — `work` (Pat side), `personal` (seeknay side) or `both`.
    - **Topics** — one or more ids from `_data/topics.yml` (`careers`, `identity`, `ai`, `else`).
 
 2. **Compute the filename**: `_posts/YYYY-MM-DD-<slug>.md`
@@ -33,7 +32,6 @@ Create a new post in `_posts/` that matches this site's conventions.
      - <tag>
    excerpt: "<one-sentence summary>"
    last_modified_at: <YYYY-MM-DD>T09:00:00-04:00
-   side: <work|personal|both>
    topics: [<topic-id>]
    ---
 
