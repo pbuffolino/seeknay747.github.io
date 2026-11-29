@@ -47,6 +47,8 @@
 <script type="application/ld+json">{{ ld | replace: "</", "<\/" }}</script>
 {%- endif %}
 <link rel="preload" href="{{ '/assets/fonts/schibsted-grotesk-latin-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{%- comment -%}A light or dark choice made with the top-bar button is applied before the page paints. No choice means the system setting.{%- endcomment %}
+<script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 {%- comment -%}The build time in the address makes browsers fetch the new stylesheet after every publish.{%- endcomment %}
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {%- if jekyll.environment == "production" and site.analytics.google.tracking_id %}
