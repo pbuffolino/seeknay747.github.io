@@ -14,4 +14,5 @@ ruby script/check_privacy.rb
 JEKYLL_ENV=production bundle exec jekyll build
 JEKYLL_ENV=production bundle exec jekyll build --config _config.yml,_config_proofer.yml
 bundle exec htmlproofer ./_site --disable-external --allow-hash-href --allow-missing-href --ignore-missing-alt
+ruby script/check_site.rb
 printf 'Local source checks passed. Record exact commit, toolchain and independent Codex reviews before merge.\n'

@@ -45,7 +45,8 @@ With Ruby 3.3 on the host, `bundle install && bundle exec jekyll serve` also wor
 - `assets/fonts/`, `assets/icons/` (licences), `assets/images/`.
 - `search.json`: the search index for the posts page.
 - `robots.txt`, `llms.txt` (a plain-text guide to the site for AI tools), `CNAME`.
-- `script/check-local.sh`: the local gate (front matter, privacy, production build, HTML-Proofer).
+- `script/check-local.sh`: the local gate (front matter, privacy, production build, HTML-Proofer, site checks).
+- `script/check_site.rb`: site checks on the stylesheet and the built pages (matching dark colour blocks, no fixed colours outside the tokens, one h1, the light/dark button, cookie choice, no outside scripts, the Top link and contents list on posts).
 - `script/share-images.rb` + `script/share-card.html`: make the link-preview cards in `assets/images/share/`.
 - `script/preview.sh`: build and serve locally at http://127.0.0.1:4000 with the gate's Ruby image.
 
