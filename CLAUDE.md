@@ -41,7 +41,7 @@ With Ruby 3.3 on the host, `bundle install && bundle exec jekyll serve` also wor
 - `_data/profile.yml`: name, role line, pictures.
 - `_data/now.yml`: the Working on and Outside work lists on the About page.
 - `_data/topics.yml`: topic lanes. `_data/links.yml`: footer links. `_data/navigation.yml`: main nav.
-- `assets/css/site.css`: the one stylesheet (tokens first; a `prefers-color-scheme: dark` block re-sets the colour tokens, so use tokens, never fixed colours). `assets/js/site.js`: search, cookie choice, contents list, section links, code copy buttons, the Top link.
+- `assets/css/site.css`: the one stylesheet (tokens first; dark colour tokens are set twice, once for the system setting and once for `data-theme="dark"` from the top-bar button, and the two blocks must match; use tokens, never fixed colours). `assets/js/site.js`: search, cookie choice, contents list, section links, code copy buttons, the Top link, the light/dark button (its choice is kept in `localStorage` as `theme` and applied by a one-line script in `head.html`).
 - `assets/fonts/`, `assets/icons/` (licences), `assets/images/`.
 - `search.json`: the search index for the posts page.
 - `robots.txt`, `llms.txt` (a plain-text guide to the site for AI tools), `CNAME`.

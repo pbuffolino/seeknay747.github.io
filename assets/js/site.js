@@ -2,6 +2,24 @@
   // Analytics events (Google tag is loaded in production only).
   function track(name, params) { if (window.gtag) window.gtag('event', name, params); }
 
+  // Light or dark: the button switches to the other one. Choosing what the system
+  // already asks for clears the saved choice, so the page follows the system again.
+  var themeBtn = document.querySelector('[data-theme-toggle]');
+  if (themeBtn) {
+    var root = document.documentElement, system = window.matchMedia('(prefers-color-scheme: dark)');
+    var shown = function () { return root.dataset.theme || (system.matches ? 'dark' : 'light'); };
+    var label = function () { themeBtn.firstChild.textContent = themeBtn.title = 'Switch to ' + (shown() === 'dark' ? 'light' : 'dark') + ' mode'; };
+    themeBtn.addEventListener('click', function () {
+      var next = shown() === 'dark' ? 'light' : 'dark', follows = next === (system.matches ? 'dark' : 'light');
+      if (follows) delete root.dataset.theme; else root.dataset.theme = next;
+      try { if (follows) localStorage.removeItem('theme'); else localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    system.addEventListener('change', label);
+    themeBtn.hidden = false;
+    label();
+  }
+
   // Posts page: /posts/#careers opens with that topic chosen.
   var pick = location.hash && document.getElementById('f-' + location.hash.slice(1));
   if (pick && pick.type === 'radio') pick.checked = true;

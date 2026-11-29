@@ -79,9 +79,10 @@
   color-scheme: light;
 }
 
-/* Dark, when the visitor's system asks for it. Dark surfaces sit a step above the page. */
+/* Dark: when the visitor's system asks for it, or when chosen with the top-bar button
+   (site.js sets data-theme on <html>). The two blocks must hold the same values. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --navy: #eceef2;
     --navy-2: #a4aab6;
     --navy-hover: #272b34;
@@ -94,6 +95,19 @@
     --on-dark-tint: #dfe6fb;
     color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --navy: #eceef2;
+  --navy-2: #a4aab6;
+  --navy-hover: #272b34;
+  --teal: #93a9ff;
+  --sky: #24315c;
+  --sky-soft: #1a1d24;
+  --ground: #111318;
+  --line: #2d313a;
+  --deep: #1c1f26;
+  --on-dark-tint: #dfe6fb;
+  color-scheme: dark;
 }
 
 /* 2. Base -------------------------------------------------------------- */
@@ -210,6 +224,29 @@ img { max-width: 100%; }
   text-decoration: none;
   color: var(--navy-2);
 }
+/* Light or dark switch: a half-filled circle, named for screen readers by site.js */
+.top__theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  color: var(--navy-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.top__theme[hidden] { display: none; }
+.top__theme::before {
+  content: "";
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.top__theme:hover { color: var(--navy); }
 .top__nav a:hover { color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; }
 .top__nav a[aria-current] {
   color: var(--navy);
@@ -843,6 +880,8 @@ img { max-width: 100%; }
   .post--full .lane { grid-column: 1 / -1; grid-row: 3; margin-top: var(--s-1); }
   .links { grid-template-columns: 1fr; }
   .top__nav a { padding-inline: 0.5rem; }
+  .top { column-gap: var(--s-2); }
+  .top__nav a:first-child { display: none; }   /* Home: the name beside it already goes there */
   .top__nav { margin-right: -0.5rem; gap: 0; }
   .lead .meta .go { margin-left: 0; flex-basis: 100%; }
   .passage p { font-size: 1.1875rem; }
