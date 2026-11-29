@@ -38,7 +38,8 @@ nav: /posts/
         {%- comment -%}Up to three other posts that share a topic, leaving out the two in the pager above.{%- endcomment -%}
         {%- assign related = "" | split: "" -%}
         {%- for p in site.posts -%}
-          {%- if p.url == page.url or p.url == page.previous.url or p.url == page.next.url or related.size > 2 -%}{%- continue -%}{%- endif -%}
+          {%- if related.size > 2 -%}{%- break -%}{%- endif -%}
+          {%- if p.url == page.url or p.url == page.previous.url or p.url == page.next.url -%}{%- continue -%}{%- endif -%}
           {%- for id in ids -%}{%- if p.topics contains id -%}{%- assign related = related | push: p -%}{%- break -%}{%- endif -%}{%- endfor -%}
         {%- endfor -%}
         {%- if related.size > 0 %}

@@ -128,7 +128,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   outline-offset: 3px;
   border-radius: 2px;
 }
-.foot :focus-visible, .skip:focus-visible { outline-color: var(--sky); }
+.foot :focus-visible, .skip:focus-visible { outline-color: var(--on-dark-tint); }
 
 h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -374,7 +374,7 @@ img { max-width: 100%; }
 .links {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-top: 2px solid var(--sky);
+  border-top: 2px solid var(--on-dark-tint);
 }
 .links > li { border-bottom: 1px solid var(--line-dark); }
 .link {
@@ -613,9 +613,9 @@ img { max-width: 100%; }
 /* A post that opens with a heading sits straight under the header rule */
 .prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 /* Link to a section, added by site.js; shown when the heading is hovered or the link has focus */
-.prose .anchor { margin-left: 0.4em; font-size: 0.7em; font-weight: 700; color: var(--teal); text-decoration: none; opacity: 0; }
+.prose .anchor { margin-left: 0.15em; padding: 0.3em 0.45em; font-size: 0.7em; font-weight: 700; color: var(--teal); text-decoration: none; opacity: 0; }
 .prose :is(h2, h3):hover .anchor, .prose .anchor:focus-visible { opacity: 1; }
-@media (hover: none) { .prose .anchor { opacity: 0.55; } }
+@media (hover: none) { .prose .anchor { opacity: 0.7; } }
 .prose h4 { margin-top: 1.5em; font-size: var(--fs-title); line-height: 1.3; font-weight: 700; }
 .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0.7em; }
 .prose h2 + h3 { margin-top: 1.1em; }
@@ -683,12 +683,13 @@ img { max-width: 100%; }
 .prose pre ::selection { background: var(--on-dark-tint); color: var(--deep); }
 /* Copy button, added by site.js */
 .code { position: relative; }
+.code pre { padding-top: 2.5rem; }   /* room for the button above a long first line */
 .code__copy {
   position: absolute;
   top: 0;
   right: 0;
-  min-height: 2.25rem;
-  padding-inline: var(--s-3);
+  min-height: var(--tap);
+  padding-inline: var(--s-4);
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 700;

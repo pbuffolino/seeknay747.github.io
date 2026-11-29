@@ -37,11 +37,11 @@ With Ruby 3.3 on the host, `bundle install && bundle exec jekyll serve` also wor
 - `_posts/`: blog posts, filename `YYYY-MM-DD-title.md`.
 - `_pages/`: static pages (`about.md`, `404.md`, the posts list).
 - `_layouts/`: `default` (shell), `home`, `posts`, `post`, `about`, `page`.
-- `_includes/`: `head`, `top`, `foot`, `who` (name and picture), `lead` (newest post), `icon`, `sprite` (all icons), `nav-links`, `consent` (cookie choice), `video` and `youtube` (media in posts), topic helpers.
+- `_includes/`: `head`, `top`, `foot`, `who` (name and picture), `lead` (newest post), `post-row` (one post as a list row), `icon`, `sprite` (all icons), `nav-links`, `consent` (cookie choice), `video` and `youtube` (media in posts), topic helpers.
 - `_data/profile.yml`: name, role line, pictures.
 - `_data/now.yml`: the Working on and Outside work lists on the About page.
 - `_data/topics.yml`: topic lanes. `_data/links.yml`: footer links. `_data/navigation.yml`: main nav.
-- `assets/css/site.css`: the one stylesheet (tokens first). `assets/js/site.js`: search, cookie choice, contents list.
+- `assets/css/site.css`: the one stylesheet (tokens first; a `prefers-color-scheme: dark` block re-sets the colour tokens, so use tokens, never fixed colours). `assets/js/site.js`: search, cookie choice, contents list, section links, code copy buttons, the Top link.
 - `assets/fonts/`, `assets/icons/` (licences), `assets/images/`.
 - `search.json`: the search index for the posts page.
 - `robots.txt`, `llms.txt` (a plain-text guide to the site for AI tools), `CNAME`.

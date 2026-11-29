@@ -134,27 +134,28 @@
   if (totop) onScroll(function () { totop.hidden = window.scrollY < 2 * window.innerHeight; });
 
   // Posts: a link on each section heading and a copy button on each code block.
-  // Both copy to the clipboard and say so for a moment.
-  function copy(text, el) {
+  // Both copy to the clipboard and say so for a moment, on the control and to screen readers.
+  var said = document.createElement('p');
+  said.className = 'vh'; said.setAttribute('role', 'status');
+  document.body.appendChild(said);
+  function copy(text, el, label) {
     if (!navigator.clipboard) return;
     navigator.clipboard.writeText(text).then(function () {
-      var was = el.textContent;
-      el.textContent = 'Copied';
-      setTimeout(function () { el.textContent = was; }, 1500);
+      el.textContent = said.textContent = 'Copied';
+      setTimeout(function () { el.textContent = label; said.textContent = ''; }, 1500);
     }).catch(function () {});
   }
   document.querySelectorAll('.prose h2[id], .prose h3[id]').forEach(function (h) {
     var a = document.createElement('a');
     a.className = 'anchor'; a.href = '#' + h.id; a.textContent = '#';
     a.setAttribute('aria-label', 'Link to this section: ' + h.textContent);
-    a.addEventListener('click', function () { copy(a.href, a); });
+    a.addEventListener('click', function () { copy(a.href, a, '#'); });
     h.appendChild(a);
   });
   if (navigator.clipboard) document.querySelectorAll('.prose pre').forEach(function (pre) {
     var box = document.createElement('div'), b = document.createElement('button');
     box.className = 'code'; b.type = 'button'; b.className = 'code__copy'; b.textContent = 'Copy';
-    b.setAttribute('aria-live', 'polite');
-    b.addEventListener('click', function () { copy(pre.textContent, b); });
+    b.addEventListener('click', function () { copy(pre.textContent.replace(/\n$/, ''), b, 'Copy'); });
     pre.parentNode.insertBefore(box, pre);
     box.appendChild(pre); box.appendChild(b);
   });
