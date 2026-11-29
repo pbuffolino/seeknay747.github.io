@@ -1,0 +1,4 @@
+{%- comment -%}One post as a list row: date, title, reading time. Usage: {% include post-row.html post=post %}
+Pass mins=false inside a post page: other posts are not rendered yet there, so their word count would be off.{%- endcomment -%}
+{%- assign post = include.post -%}
+<li><a class="post" href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time><span class="title">{{ post.title | escape }}</span>{% unless include.mins == false %}<span class="mins">{% include read-time.html post=post %}</span>{% endunless %}</a></li>
