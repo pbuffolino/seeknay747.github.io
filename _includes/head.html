@@ -15,7 +15,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title | escape }}</title>
 <meta name="description" content="{{ desc | escape }}">
-<meta name="theme-color" content="#16181d">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="{% if page.sitemap == false %}noindex, follow{% else %}max-image-preview:large{% endif %}">
 <link rel="canonical" href="{{ page.canonical | default: page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ p.handle }}">

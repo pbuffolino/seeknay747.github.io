@@ -101,6 +101,17 @@
     document.querySelectorAll('video[data-loop]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
   }
 
+  // Run fn now and after each scroll, at most once a frame.
+  function onScroll(fn) {
+    var queued;
+    window.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; fn(); });
+    }, { passive: true });
+    fn();
+  }
+
   // Long posts: build the contents list from the h2 headings.
   var toc = document.querySelector('[data-toc]'), heads = document.querySelectorAll('.prose h2[id]');
   if (toc && heads.length > 2) {
@@ -109,14 +120,43 @@
     heads.forEach(function (h) { var li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a); ol.appendChild(li); links.push(a); });
     toc.hidden = false;
     // Mark the section being read: the last heading that has passed the top of the window.
-    var queued, mark = function () {
-      queued = false;
+    var mark = function () {
       var now = -1;
       heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < 140) now = i; });
       links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     };
-    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
-    mark();
+    onScroll(mark);
     if (window.matchMedia('(max-width: 60rem)').matches) toc.removeAttribute('open');  /* the tablet breakpoint in site.css */
   }
+
+  // Posts: a "Top" link once the reader is two screens down.
+  var totop = document.querySelector('[data-totop]');
+  if (totop) onScroll(function () { totop.hidden = window.scrollY < 2 * window.innerHeight; });
+
+  // Posts: a link on each section heading and a copy button on each code block.
+  // Both copy to the clipboard and say so for a moment, on the control and to screen readers.
+  var said = document.createElement('p');
+  said.className = 'vh'; said.setAttribute('role', 'status');
+  document.body.appendChild(said);
+  function copy(text, el, label) {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(function () {
+      el.textContent = said.textContent = 'Copied';
+      setTimeout(function () { el.textContent = label; said.textContent = ''; }, 1500);
+    }).catch(function () {});
+  }
+  document.querySelectorAll('.prose h2[id], .prose h3[id]').forEach(function (h) {
+    var a = document.createElement('a');
+    a.className = 'anchor'; a.href = '#' + h.id; a.textContent = '#';
+    a.setAttribute('aria-label', 'Link to this section: ' + h.textContent);
+    a.addEventListener('click', function () { copy(a.href, a, '#'); });
+    h.appendChild(a);
+  });
+  if (navigator.clipboard) document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var box = document.createElement('div'), b = document.createElement('button');
+    box.className = 'code'; b.type = 'button'; b.className = 'code__copy'; b.textContent = 'Copy';
+    b.addEventListener('click', function () { copy(pre.textContent.replace(/\n$/, ''), b, 'Copy'); });
+    pre.parentNode.insertBefore(box, pre);
+    box.appendChild(pre); box.appendChild(b);
+  });
 })();

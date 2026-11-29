@@ -11,7 +11,10 @@ nav: /posts/
   <header class="wrap inset arthead">
     <h1>{{ page.title | escape }}</h1>
     {% if page.excerpt %}<p class="dek">{{ page.excerpt | strip_html | strip }}</p>{% endif %}
-    <p class="meta"><span><b>{{ site.data.profile.name }}</b></span><span>{% include icon.html name="calendar" %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></span><span>{% include icon.html name="clock" %}{% include read-time.html post=page %} read</span>{% for t in site.data.topics %}{% if ids contains t.id %}<span>{% include icon.html name=t.icon %}{{ t.label }}</span>{% endif %}{% endfor %}</p>
+    <p class="meta"><span><b>{{ site.data.profile.name }}</b></span><span>{% include icon.html name="calendar" %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></span>
+      {%- assign made = page.date | date: '%Y-%m-%d' -%}{%- assign changed = page.last_modified_at | date: '%Y-%m-%d' -%}
+      {%- if page.last_modified_at and changed != made %}<span>Updated <time datetime="{{ changed }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time></span>{% endif -%}
+      <span>{% include icon.html name="clock" %}{% include read-time.html post=page %} read</span>{% for t in site.data.topics %}{% if ids contains t.id %}<span>{% include icon.html name=t.icon %}{{ t.label }}</span>{% endif %}{% endfor %}</p>
   </header>
 
   {%- comment -%}A contents list needs at least three sections; shorter posts use the full width.{%- endcomment -%}
@@ -32,6 +35,23 @@ nav: /posts/
           {% if page.previous %}<a class="back" href="{{ page.previous.url | relative_url }}"><span class="dir">{% include icon.html name="arrow-right" %}Older post</span><b>{{ page.previous.title | escape }}</b></a>{% else %}<a class="back" href="{{ '/posts/' | relative_url }}"><span class="dir">This is the first post</span><b>See all {{ site.posts | size }} posts</b></a>{% endif %}
           {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span class="dir">Newer post{% include icon.html name="arrow-right" %}</span><b>{{ page.next.title | escape }}</b></a>{% else %}<a href="{{ '/posts/' | relative_url }}"><span class="dir">This is the newest post</span><b>See all {{ site.posts | size }} posts</b></a>{% endif %}
         </nav>
+        {%- comment -%}Up to three other posts that share a topic, leaving out the two in the pager above.{%- endcomment -%}
+        {%- assign related = "" | split: "" -%}
+        {%- for p in site.posts -%}
+          {%- if related.size > 2 -%}{%- break -%}{%- endif -%}
+          {%- if p.url == page.url or p.url == page.previous.url or p.url == page.next.url -%}{%- continue -%}{%- endif -%}
+          {%- for id in ids -%}{%- if p.topics contains id -%}{%- assign related = related | push: p -%}{%- break -%}{%- endif -%}{%- endfor -%}
+        {%- endfor -%}
+        {%- if related.size > 0 %}
+        <nav class="related" aria-labelledby="h-related">
+          <h2 id="h-related">Related posts</h2>
+          <ol class="plist">
+            {%- for p in related %}
+            {% include post-row.html post=p mins=false %}
+            {%- endfor %}
+          </ol>
+        </nav>
+        {%- endif %}
         <aside class="author" aria-labelledby="h-author">
           <img src="{{ site.data.profile.photo | relative_url }}" width="80" height="80" alt="">
           <div>
@@ -43,4 +63,5 @@ nav: /posts/
       </div>
     </div>
   </div>
+  <a class="totop" href="#top" data-totop hidden>{% include icon.html name="arrow-right" %}Top</a>
 </article>
