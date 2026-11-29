@@ -5,3 +5,5 @@ main:
     url: /posts/
   - title: "About"
     url: /about/
+  - title: "Links"
+    url: https://links.seeknay.com/
