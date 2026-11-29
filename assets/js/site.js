@@ -105,8 +105,18 @@
   var toc = document.querySelector('[data-toc]'), heads = document.querySelectorAll('.prose h2[id]');
   if (toc && heads.length > 2) {
     var ol = toc.querySelector('ol');
-    heads.forEach(function (h) { var li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a); ol.appendChild(li); });
+    var links = [];
+    heads.forEach(function (h) { var li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a); ol.appendChild(li); links.push(a); });
     toc.hidden = false;
+    // Mark the section being read: the last heading that has passed the top of the window.
+    var queued, mark = function () {
+      queued = false;
+      var now = -1;
+      heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < 140) now = i; });
+      links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
     if (window.matchMedia('(max-width: 60rem)').matches) toc.removeAttribute('open');  /* the tablet breakpoint in site.css */
   }
 })();

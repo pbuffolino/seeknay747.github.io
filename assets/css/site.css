@@ -564,6 +564,8 @@ img { max-width: 100%; }
 }
 .toc a:hover { background: var(--sky-soft); color: var(--navy); text-decoration: underline; }
 .toc a:focus-visible { outline-offset: -3px; }
+/* The section being read */
+.toc a[aria-current] { background: var(--sky-soft); color: var(--navy); font-weight: 600; box-shadow: inset 2px 0 0 var(--teal); }
 
 .prose {
   max-width: calc(var(--measure) + 2 * var(--inset));
