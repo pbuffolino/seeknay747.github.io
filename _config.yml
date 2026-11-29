@@ -2,8 +2,7 @@
 title: seeknay.com
 email:
 description: >-
-  Pat (seeknay): what I am working on, writing about and enjoying, plus posts on
-  identity, careers, AI and everything else.
+  Pat (seeknay): posts on identity, careers, AI and everything else.
 repository: pbuffolino/seeknay747.github.io
 url: "https://seeknay.com"
 
@@ -42,15 +41,13 @@ plugins:
   - jekyll-feed
   - jemoji
 
-# Defaults. `side` decides which side of the site a post shows on
-# (work, personal or both); `topics` are ids from _data/topics.yml.
+# Defaults. `topics` are ids from _data/topics.yml.
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
-      side: both
   - scope:
       path: ""
       type: pages

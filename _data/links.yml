@@ -1,18 +1,11 @@
-# "Find me elsewhere" in the footer. `side` works as in _data/now.yml.
-# Audience strip on the home page: a link with `metric` and `count` gets a cell. `count` is the
-# last-known number, built into the page; `metric` names the network in the live count file
-# (profile.yml, metrics_url), which replaces the number in the browser when it can be read.
+# "Find me elsewhere" in the footer.
 - label: LinkedIn
   note: Professional profile
   icon: linkedin
-  metric: linkedin
-  count: 2219          # from LinkedIn analytics by hand; the count file does not carry LinkedIn yet
   url: https://www.linkedin.com/in/pasqualebuffolino/
 - label: TikTok
   note: "@seeknay747"
   icon: tiktok
-  metric: tiktok
-  count: 11274
   url: https://www.tiktok.com/@seeknay747
 - label: Twitter
   note: "@seeknay"
@@ -25,18 +18,12 @@
 - label: YouTube
   note: "@Seeknay747"
   icon: youtube
-  metric: youtube
-  count: 166
   url: https://www.youtube.com/@Seeknay747
 - label: Bluesky
   note: "@seeknay.com"
   icon: bluesky
-  metric: bluesky
-  count: 659
   url: https://bsky.app/profile/seeknay.com
 - label: Instagram
   note: "@seeknay747"
   icon: instagram
-  metric: instagram
-  count: 748
   url: https://www.instagram.com/seeknay747

@@ -13,8 +13,6 @@ and its own layouts (no theme), hosted on GitHub Pages.
 - **Own layouts** in `_layouts/` and one stylesheet, `assets/css/site.css`. No remote theme.
 - **Markdown (Kramdown)** for content, **Liquid** for templating, data files in `_data/`.
 - Plugins: `jekyll-sitemap`, `jekyll-feed`, `jemoji`.
-- **Two sides:** posts and list items carry a `side` tag (`work`, `personal` or `both`) that
-  decides which view of the site shows them. See "Two sides" in [`CLAUDE.md`](./CLAUDE.md).
 
 ## Local development
 

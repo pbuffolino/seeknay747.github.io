@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title | escape }}</title>
 <meta name="description" content="{{ desc | escape }}">
-<meta name="theme-color" content="#13283b">
+<meta name="theme-color" content="#16181d">
 <meta name="robots" content="{% if page.sitemap == false %}noindex, follow{% else %}max-image-preview:large{% endif %}">
 <link rel="canonical" href="{{ page.canonical | default: page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ p.handle }}">
@@ -41,22 +41,12 @@
 {%- capture ld %}{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ desc | jsonify }},"image":{{ share | absolute_url | jsonify }},"datePublished":{{ page.date | date_to_xmlschema | jsonify }},"dateModified":{{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"author":{"@type":"Person","name":{{ p.name | jsonify }},"alternateName":{{ p.handle | jsonify }},"url":{{ about_url | jsonify }}}}{% endcapture %}
 <script type="application/ld+json">{{ ld | replace: "</", "<\/" }}</script>
 {%- elsif page.url == "/" %}
-{%- capture ld %}{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ "/" | absolute_url | jsonify }},"description":{{ site.description | strip | jsonify }}},{"@type":"Person","name":{{ p.name | jsonify }},"alternateName":{{ p.handle | jsonify }},"jobTitle":{{ p.views.pat.role | jsonify }},"url":{{ about_url | jsonify }},"image":{{ p.photo | absolute_url | jsonify }},"sameAs":{{ site.data.links | map: "url" | jsonify }}}]}{% endcapture %}
+{%- capture ld %}{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ "/" | absolute_url | jsonify }},"description":{{ site.description | strip | jsonify }}},{"@type":"Person","name":{{ p.name | jsonify }},"alternateName":{{ p.handle | jsonify }},"jobTitle":{{ p.role | jsonify }},"url":{{ about_url | jsonify }},"image":{{ p.photo | absolute_url | jsonify }},"sameAs":{{ site.data.links | map: "url" | jsonify }}}]}{% endcapture %}
 <script type="application/ld+json">{{ ld | replace: "</", "<\/" }}</script>
 {%- endif %}
 <link rel="preload" href="{{ '/assets/fonts/schibsted-grotesk-latin-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 {%- comment -%}The build time in the address makes browsers fetch the new stylesheet after every publish.{%- endcomment %}
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<script>
-/* Choose the side before the first paint: a ?side= link wins, then this tab's
-   last choice, then the side a post is tagged with, then the combined view. */
-(function () {
-  var ok = { both: 1, pat: 1, seeknay: 1 }, side = new URLSearchParams(location.search).get('side');
-  if (!ok[side]) { try { side = sessionStorage.getItem('side'); } catch (e) {} }
-  if (!ok[side]) side = { work: 'pat', personal: 'seeknay' }['{{ page.side }}'];
-  document.documentElement.dataset.side = ok[side] ? side : 'both';
-})();
-</script>
 {%- if jekyll.environment == "production" and site.analytics.google.tracking_id %}
 {%- comment -%}Google Analytics loads only after the visitor accepts (see consent.html and site.js).{%- endcomment %}
 <script>(function () {

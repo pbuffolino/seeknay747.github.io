@@ -37,11 +37,11 @@ With Ruby 3.3 on the host, `bundle install && bundle exec jekyll serve` also wor
 - `_posts/`: blog posts, filename `YYYY-MM-DD-title.md`.
 - `_pages/`: static pages (`about.md`, `404.md`, the posts list).
 - `_layouts/`: `default` (shell), `home`, `posts`, `post`, `about`, `page`.
-- `_includes/`: `head`, `top`, `foot`, `who` (two-sided name and picture), `block` (one home-page list), `lead`, `icon`, `sprite` (all icons), `for` (side attribute), `nav-links`, `reach` (home-page follower counts), `consent` (cookie choice), `video` and `youtube` (media in posts), topic helpers.
-- `_data/profile.yml`: name, role lines per side, pictures, the "Updated" date. `metrics_url` is the file the home page fetches follower counts from; changing it is a Site change, not Content. The last-known counts live in `_data/links.yml` (`count`), dated by `metrics_counted`; refresh them now and then.
-- `_data/now.yml`: the Working on and Enjoying lists (home and About pages).
+- `_includes/`: `head`, `top`, `foot`, `who` (name and picture), `lead` (newest post), `icon`, `sprite` (all icons), `nav-links`, `consent` (cookie choice), `video` and `youtube` (media in posts), topic helpers.
+- `_data/profile.yml`: name, role line, pictures.
+- `_data/now.yml`: the Working on and Outside work lists on the About page.
 - `_data/topics.yml`: topic lanes. `_data/links.yml`: footer links. `_data/navigation.yml`: main nav.
-- `assets/css/site.css`: the one stylesheet (tokens first, sides in section 13). `assets/js/site.js`: side switch, search, follower counts, cookie choice, contents list.
+- `assets/css/site.css`: the one stylesheet (tokens first). `assets/js/site.js`: search, cookie choice, contents list.
 - `assets/fonts/`, `assets/icons/` (licences), `assets/images/`.
 - `search.json`: the search index for the posts page.
 - `robots.txt`, `llms.txt` (a plain-text guide to the site for AI tools), `CNAME`.
@@ -49,23 +49,9 @@ With Ruby 3.3 on the host, `bundle install && bundle exec jekyll serve` also wor
 - `script/share-images.rb` + `script/share-card.html`: make the link-preview cards in `assets/images/share/`.
 - `script/preview.sh`: build and serve locally at http://127.0.0.1:4000 with the gate's Ruby image.
 
-## Two sides: Pat / seeknay
+## Lists and icons
 
-The site has three views chosen by `<html data-side>`: `both` (combined, the default),
-`pat` (work, light) and `seeknay` (after hours, dark). Clicking a name on the home page
-switches; `?side=pat` or `?side=seeknay` links straight to one.
-
-Content is placed with one tag, `side`. `work` is the Pat side and `personal` is the seeknay side:
-
-| value | shows in |
-|---|---|
-| `both` (default) | everywhere |
-| `work`, `personal` | that side and the combined view |
-| `work-only`, `personal-only`, `combined-only` | that one view (data items only) |
-
-- **Posts:** `side: work | personal | both` in front matter, plus `topics: [careers, identity]` using ids from `_data/topics.yml`. `script/check_front_matter.rb` rejects unknown values.
-- **Lists and links:** add `side:` to any item in `_data/now.yml` or `_data/links.yml`.
-- **Templates:** `{% include for.html side=item.side %}` prints the `data-for` attribute; three CSS rules in section 13 of `site.css` do the hiding. A new topic or list item needs no CSS or template change.
+- **Lists:** `_data/now.yml` feeds the About page.
 - **Icons:** `{% include icon.html name="github" %}`; names are the symbols in `_includes/sprite.html` (Font Awesome Free, CC BY 4.0). Always pair an icon with a text label.
 
 ## Post conventions (match existing posts)
@@ -84,12 +70,11 @@ tags:
   - career-paths
 excerpt: "One-sentence summary used in listings and social previews."
 last_modified_at: 2026-06-27T09:00:00-04:00
-side: work             # work, personal or both (default)
 topics: [careers, identity]   # ids from _data/topics.yml
 ---
 ```
 
-- `layout: post` and `side: both` come from `defaults` in `_config.yml`. Add `side:` and `topics:` to place a post (see "Two sides").
+- `layout: post` comes from `defaults` in `_config.yml`. Add `topics:` to place a post in its lanes.
 - Newer posts favor `identity` / `career-development` categories. Keep categories/tags lowercase-hyphenated.
 - The layout prints the title and builds the contents list from `##` headings. Do not add old-theme keys (`author_profile`, `toc`, `share`, `related`), inline styles or a hand-made contents list.
 

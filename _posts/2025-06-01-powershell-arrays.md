@@ -10,13 +10,12 @@ tags:
   - automation
 excerpt: "A quick walkthrough of PowerShell arrays for beginners. Learn how to declare, access, modify, and join array data in scripts or the console."
 last_modified_at: 2025-06-01T23:00:00-04:00
-side: both
 topics: [else]
 ---
 
 In this short video, I walk through the fundamentals of working with **PowerShell arrays**. If you're just getting started, this is a great place to begin.
 
-👉 **Watch here**: [PowerShell Arrays for Beginners](https://www.youtube.com/watch?v=sV77XsKhiP4)
+**Watch here:** [PowerShell Arrays for Beginners](https://www.youtube.com/watch?v=sV77XsKhiP4)
 
 ## Topics Covered in the Video
 

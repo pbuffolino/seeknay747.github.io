@@ -8,7 +8,6 @@ tags:
   - scripting
   - videos
 excerpt: "A roundup of my PowerShell Basics videos covering the CLIP command, aliasing, and the $_ pipeline symbol."
-side: both
 topics: [else]
 ---
 

@@ -3,13 +3,12 @@ layout: default
 ---
 {%- assign p = site.data.profile -%}
 <div class="wrap inset who">
-  <img class="who__face" src="{{ p.avatar | relative_url }}" width="152" height="152" alt="{{ p.avatar_alt | escape }}">
+  <img class="who__face" src="{{ p.photo | relative_url }}" width="304" height="304" alt="{{ p.photo_alt | escape }}">
   <div>
     <h1 class="who__name">About <span class="handle">{{ p.name }}</span></h1>
-    <p class="who__role">{{ p.views.both.role }}</p>
+    <p class="who__role">{{ p.role }}</p>
     <p class="who__fact">Known online as {{ p.handle }}.</p>
   </div>
-  <p class="who__date">In IT for <b>{{ p.years }} years</b></p>
 </div>
 
 <section class="wrap split bio" aria-labelledby="h-hello">
@@ -21,13 +20,11 @@ layout: default
 
 <div class="wrap">
   {%- for s in site.data.now %}
-  <section class="sect" aria-labelledby="h-{{ s.id }}"{% include for.html side=s.side %}>
-    <h2 class="band band--{{ s.band }}" id="h-{{ s.id }}">{{ s.about_title | default: s.title }}</h2>
+  <section class="sect" aria-labelledby="h-{{ s.id }}">
+    <h2 class="band" id="h-{{ s.id }}">{{ s.about_title | default: s.title }}</h2>
     <ul class="entries">
       {%- for item in s.items %}
-      {%- if item.side == "combined-only" %}{% continue %}{% endif %}
-      {%- assign shown = item.side -%}{%- if shown == "work-only" %}{% assign shown = "work" %}{% endif %}
-      <li class="entry"{% include for.html side=shown %}>
+      <li class="entry">
         <h3 class="entry__name">{% include icon.html name=item.icon class="icon--list" %}{{ item.about_name | default: item.name | escape }}</h3>
         <div class="entry__body"><p>{{ item.detail | default: item.text | escape }}</p>
           {%- if item.url %}<a class="tlink" href="{{ item.url | escape }}">{% include icon.html name=item.icon %}{{ item.link_label | default: item.name | escape }}{% include icon.html name="arrow-up-right-from-square" %}</a>{% endif %}</div>

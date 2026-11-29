@@ -2,11 +2,10 @@
   <section class="wrap split else" aria-labelledby="h-else">
     <div class="split__head">
       <h2 class="h2" id="h-else">Find me elsewhere</h2>
-      <p class="lede">Same person, {{ site.data.links | size }} places.</p>
     </div>
     <ul class="links">
       {%- for link in site.data.links %}
-      <li{% include for.html side=link.side %}><a class="link" href="{{ link.url | escape }}">{% include icon.html name=link.icon class="icon--list" %}<b>{{ link.label }}</b> {{ link.note }}{% include icon.html name="arrow-up-right-from-square" class="link__out" %}</a></li>
+      <li><a class="link" href="{{ link.url | escape }}">{% include icon.html name=link.icon class="icon--list" %}<b>{{ link.label }}</b> {{ link.note }}</a></li>
       {%- endfor %}
     </ul>
   </section>

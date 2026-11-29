@@ -1,47 +1,36 @@
-# The lists on the home page and the About page.
-#
-# Every item may carry `side`, which decides where it shows:
-#   both (default)   everywhere
-#   work / personal  on that side and in the combined view (work = Pat, personal = seeknay)
-#   work-only / personal-only / combined-only   in that one view
+# The About page's lists.
 #
 # Item fields: name (bold), text (the rest of the home-page line), icon (a name
 # from _includes/sprite.html), url (optional), and for the About page: about_name,
 # detail and link_label.
 - id: work
   title: Working on
-  band: navy
   items:
     - name: Workforce identity architecture.
       about_name: Workforce identity architecture
       detail: System design for the identity systems a complex organization runs on.
       text: System design for a complex organization.
       icon: fingerprint
-      side: work-only
     - name: AI tooling, rollout and adoption,
       about_name: AI tooling, rollout and adoption
       detail: Bringing AI tools into the organization with identity and security built in from the start.
       text: with identity and security built in from the start.
       icon: robot
-      side: work-only
     - name: "Identity security and governance:"
       about_name: Identity security and governance
       detail: Policy, practice and administration for workforce identity.
       text: policy, practice and administration for the workforce.
       icon: shield-halved
-      side: work-only
     - name: Automation
       about_name: Automation
       detail: Taking manual work out of identity operations.
       text: that takes manual work out of identity operations.
       icon: screwdriver-wrench
-      side: work-only
     - name: Three small iPhone and iPad games,
       about_name: Three iPhone and iPad games
       text: "in TestFlight beta: Fish in the Sea, Word Finding Adventures and Training Mathematics."
       detail: Fish in the Sea, Word Finding Adventures and Training Mathematics. All three are small, and all three are in TestFlight beta, which is invite-only for now.
       icon: gamepad
-      side: personal
     - name: winrescue-mac
       text: gets files off a Windows drive on a Mac without writing to it.
       detail: Recovers files from a Windows drive (NTFS or BitLocker) on a Mac, without writing to the source drive.
@@ -66,23 +55,15 @@
       icon: tiktok
       url: https://www.tiktok.com/@seeknay747
       link_label: "@seeknay747 on TikTok"
-      side: personal
     - name: Home Assistant
       about_name: Home automation
       text: automations around the house.
       detail: Automations around the house with Home Assistant.
       icon: house-signal
-      side: personal
-    - name: "The day job:"
-      text: workforce identity architecture, identity security and governance, and AI tooling and adoption.
-      icon: briefcase
-      side: combined-only
 
 - id: enjoy
   title: Enjoying
   about_title: Outside work
-  band: sky
-  side: personal
   items:
     - name: Agentic development,
       about_name: Agentic development

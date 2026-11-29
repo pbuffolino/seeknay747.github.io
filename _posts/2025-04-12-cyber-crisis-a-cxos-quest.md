@@ -12,7 +12,6 @@ tags:
   - training
 excerpt: "A tabletop game, styled after D&D, where executives respond to a live cyber breach and learn how incident response works under pressure."
 last_modified_at: 2025-06-01T22:00:00-04:00
-side: work
 topics: [else]
 ---
 
@@ -20,10 +19,8 @@ topics: [else]
 
 Players take on executive roles—like CEO, CISO, or CFO—and respond to a simulated breach over a series of turns. The game is based on real-world incidents and focuses on how decisions are made, what’s at stake, and how different roles within a business react under pressure.
 
-> 🎯 **Goal:** You don't win. You learn what can go wrong when teams misalign or under-communicate.
+> **Goal:** You don't win. You learn what can go wrong when teams misalign or under-communicate.
 {: .notice--info}
-
----
 
 ## Why I Built It
 
@@ -31,10 +28,8 @@ Most security tabletop exercises are overly technical or compliance-focused. The
 
 This game flips the script. It focuses on leadership dynamics during crisis:
 
-> ⚖️ A Legal Officer may prioritize liability. A CISO may prioritize stopping the breach. Both are "right"—but those differences affect outcomes.
+> A Legal Officer may prioritize liability. A CISO may prioritize stopping the breach. Both are "right"—but those differences affect outcomes.
 {: .notice--info}
-
----
 
 ## How It Works
 
@@ -44,10 +39,8 @@ This game flips the script. It focuses on leadership dynamics during crisis:
 - Real-world inspiration comes from events like the **SolarWinds hack** or the **MGM ransomware attack**.
 - After play, you get a written debrief summarizing outcomes and alternate paths.
 
-> 🧠 It’s designed to spark discussion—not just test knowledge.
+> It’s designed to spark discussion—not just test knowledge.
 {: .notice--info}
-
----
 
 ## Ways to Use It
 
@@ -55,22 +48,18 @@ This game flips the script. It focuses on leadership dynamics during crisis:
 - **Team Play** — Assign CXO roles to coworkers and walk through a breach together.
 - **Learning Tool** — Great for understanding how legal, technical, and business decisions intersect during an incident.
 
-> 📢 Perfect for tabletop first-timers or folks who want to see what executive crisis response actually looks like.
+> Perfect for tabletop first-timers or folks who want to see what executive crisis response actually looks like.
 {: .notice--success}
-
----
 
 ## Try It in ChatGPT
 
 I built a custom GPT that runs the game, acts as the *Incident Master*, and guides gameplay:
 
-👉 [Launch Cyber Crisis: A CXO’s Quest in ChatGPT](https://chatgpt.com/g/g-67eb431e39e881919e375401ea44d7f2-cyber-crisis-a-cxo-s-quest)
+[Launch Cyber Crisis: A CXO’s Quest in ChatGPT](https://chatgpt.com/g/g-67eb431e39e881919e375401ea44d7f2-cyber-crisis-a-cxo-s-quest)
 
-> 💬 Ask it questions. Push its logic. Step out of the checkbox.  
+> Ask it questions. Push its logic. Step out of the checkbox.  
 The more creative you get, the more dynamic the session becomes.
 {: .notice--info}
-
----
 
 ## Agent Instructions (for ChatGPT GPT Builder)
 

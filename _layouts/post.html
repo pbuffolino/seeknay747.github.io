@@ -8,24 +8,21 @@ nav: /posts/
     <a href="{{ '/posts/' | relative_url }}">{% include icon.html name="arrow-right" %}All posts</a>
   </div>
 
-  <header class="wrap arthead">
-    <div class="band band--navy">
-      <h1>{{ page.title | escape }}</h1>
-      {% if page.excerpt %}<p class="dek">{{ page.excerpt | strip_html | strip }}</p>{% endif %}
-    </div>
-    <div class="band band--teal">
-      <p class="meta"><span><img class="byline__face" src="{{ site.data.profile.avatar | relative_url }}" width="36" height="36" alt=""><b>{{ site.data.profile.name }}</b></span>{% for t in site.data.topics %}{% if ids contains t.id %}<span>{% include icon.html name=t.icon %}{{ t.label }}</span>{% endif %}{% endfor %}</p>
-    </div>
-    <div class="band band--sky">
-      <p class="meta"><span>{% include icon.html name="calendar" %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></span><span>{% include icon.html name="clock" %}{% include read-time.html post=page %} read</span></p>
-    </div>
+  <header class="wrap inset arthead">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.excerpt %}<p class="dek">{{ page.excerpt | strip_html | strip }}</p>{% endif %}
+    <p class="meta"><span><b>{{ site.data.profile.name }}</b></span><span>{% include icon.html name="calendar" %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></span><span>{% include icon.html name="clock" %}{% include read-time.html post=page %} read</span>{% for t in site.data.topics %}{% if ids contains t.id %}<span>{% include icon.html name=t.icon %}{{ t.label }}</span>{% endif %}{% endfor %}</p>
   </header>
 
-  <div class="wrap article">
+  {%- comment -%}A contents list needs at least three sections; shorter posts use the full width.{%- endcomment -%}
+  {%- assign sections = content | split: "<h2" | size | minus: 1 %}
+  <div class="wrap article{% if sections < 3 %} article--solo{% endif %}">
+    {%- if sections > 2 %}
     <details class="toc" data-toc open hidden>
       <summary>{% include icon.html name="list" %}Contents{% include icon.html name="chevron-right" class="chev" %}</summary>
       <nav aria-label="Contents"><ol></ol></nav>
     </details>
+    {%- endif %}
     <div class="article__body">
       <div class="prose">
         {{ content }}
@@ -36,7 +33,7 @@ nav: /posts/
           {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span class="dir">Newer post{% include icon.html name="arrow-right" %}</span><b>{{ page.next.title | escape }}</b></a>{% else %}<a href="{{ '/posts/' | relative_url }}"><span class="dir">This is the newest post</span><b>See all {{ site.posts | size }} posts</b></a>{% endif %}
         </nav>
         <aside class="author" aria-labelledby="h-author">
-          <img src="{{ site.data.profile.avatar | relative_url }}" width="80" height="80" alt="Illustrated portrait of Pat.">
+          <img src="{{ site.data.profile.photo | relative_url }}" width="80" height="80" alt="">
           <div>
             <h2 id="h-author">{{ site.data.profile.name }} <span class="handle">/ {{ site.data.profile.handle }}</span></h2>
             <p>{{ site.data.profile.byline }}</p>
