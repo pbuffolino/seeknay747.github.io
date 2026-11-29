@@ -167,6 +167,7 @@ img { max-width: 100%; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;   /* on the narrowest phones the links drop under the name */
   gap: var(--s-4);
   padding-block: var(--s-3);
 }
